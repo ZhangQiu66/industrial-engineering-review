@@ -1947,7 +1947,7 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
               </div>
 <h2 class="hero-title">基础工业工程 · 考前复习</h2>
               <p class="hero-desc">
-先刷学习通「章节」里的章测试 1（或章测试），再复述三道讨论题。计算回看学习通作业，绘图要会画现状图、分析浪费并提出改善。
+先刷学习通「章节」里的章测试 1（或章测试），再复述三道讨论题。点击下方「计算」练习三道学习通母题和单选变式，绘图要会画现状图、分析浪费并提出改善。
               </p>
               <div class="hero-cta-row">
                 <button type="button" class="btn btn-primary btn-lg" data-goto-tab="quiz">继续刷选择题</button>
@@ -2255,7 +2255,7 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
               <div class="card preset-card">
                 <div class="badges"><span class="badge badge-primary">推荐 · 期末仿真</span><span class="badge badge-cat">限时 60 分钟</span></div>
                 <h3>标准期末综合卷（100 分）</h3>
-<p>必修单选 30 题 30 分，多选 10 题 20 分。讨论 3 题 25 分，计算 3 题 15 分，绘图 1 题 10 分。简答按 9、8、8 分模拟分配，计算与绘图为自拟样题。</p>
+<p>必修单选 30 题 30 分，多选 10 题 20 分。讨论 3 题 25 分，计算 3 题 15 分，绘图 1 题 10 分。简答按 9、8、8 分模拟分配，计算取自学习通作业，绘图为自拟样题。</p>
                 <button type="button" class="btn btn-primary" data-start-exam="standard">开始标准模考</button>
               </div>
               <div class="card preset-card">
@@ -4570,11 +4570,40 @@ SHORT_ANSWERS.unshift(...topics);
 function exercise(id,title,solution,criteria){
  return {id,title,group:'自拟练习',blocks:[{type:'p',html:solution}],rubric:criteria.map(([text,pts])=>({text,pts}))}
 }
-const calculations=[
+const extraCalculations=[
 exercise(201,'秒表测时。连续 4 次观测为 48、50、52、50 秒，评比系数 110%，宽放按正常时间的 12% 计。求平均观测时间、正常时间和标准时间。','均值为 200 ÷ 4 = 50 秒。正常时间为 50 × 1.10 = 55 秒。标准时间为 55 × (1 + 0.12) = 61.6 秒。',[['算出均值',1],['正确评比',2],['按给定基数加宽放并写单位',2]]),
 exercise(202,'工作抽样。随机观察 500 次，设备运行 410 次，其余停机。估计开动率、停机率和 8 小时班次的运行分钟数。','开动率为 410 ÷ 500 = 82%，停机率为 18%。估计运行 480 × 0.82 = 393.6 分钟。',[['开动率',2],['停机率',1],['换算班次时间并估计运行分钟数',2]]),
 exercise(203,'流水线平衡。四个串联工位各 1 人，单件工时分别为 45、50、40、45 秒。以瓶颈工时为周期，求平衡率及稳态每小时理论产量。','周期为 50 秒。平衡率为 (45 + 50 + 40 + 45) ÷ (4 × 50) = 90%。稳态下每小时理论产量为 3600 ÷ 50 = 72 件。',[['瓶颈周期',1],['平衡率',2],['小时产量及单位',2]])
 ];
+const calculations=[
+ exercise(201,'制定标准时间－秒表时间研究。某操作者在完成作业时，按平准化方法得到的评定情况如下：熟练系数为 0.03，努力系数为 0.05，工作环境系数为 0.02，一致性系数为 −0.02。若观测时间为 30 s，宽放率为 15%，该项作业的标准时间是（　）s。','评比系数 = 1 + 0.03 + 0.05 + 0.02 − 0.02 = 1.08。正常时间 = 30 × 1.08 = 32.4 秒。按正常时间计算宽放，标准时间 = 32.4 × (1 + 15%) = 37.26 秒。注意一致性系数为负。',[['带符号求评比系数',2],['算出正常时间',1],['加宽放并写出单位',2]]),
+ exercise(202,'观测次数 n 的确定－工作抽样。经过 100 次观测，求得某设备的开动率为 75%，若取绝对精度为 ±3%，还需观测（　）次？','题干未指定置信系数。按本练习 z = 2，绝对精度 E = 0.03。总次数 n = z²p(1 − p) / E² = 4 × 0.75 × 0.25 / 0.03² ≈ 833.33，向上取整为 834 次。扣除已有的 100 次，还需 734 次。若课堂指定 z = 1.96，则总次数为 801 次，还需 701 次。',[['辨明绝对精度并代入公式',2],['向上取整求总次数',1],['减去已观测次数',2]]),
+ exercise(203,'计算生产线平衡率。某生产线共有 4 道工序，循环时间分别为 16 秒、19 秒、11 秒、22 秒。该生产线的生产线平衡率是（　）。（计算结果保留到小数点后两位）','瓶颈周期取最长工序时间 22 秒。总工时 = 16 + 19 + 11 + 22 = 68 秒。平衡率 = 总工时 ÷ (工序数 × 瓶颈周期) × 100% = 68 ÷ 88 × 100% ≈ 77.27%。最后一步再四舍五入。',[['找出瓶颈周期',1],['求总工时并列式',2],['百分数保留两位小数',2]])
+].map((s,i)=>({...s,group:'学习通作业'+[' · 外乘宽放',' · 练习取 z = 2',' · 用百分数表示'][i]}));
+const variants=[
+ ['沿用母题的四项评定系数，观测时间改为 40 秒，宽放按正常时间的 10% 计。标准时间是多少？',['43.20 秒','47.52 秒','44.00 秒','48.00 秒'],1,'40 × 1.08 × 1.10 = 47.52 秒。'],
+ ['已观察 120 次，开动率为 80%，要求绝对精度 ±4%，取 z = 2。还需要观察多少次？',['280 次','400 次','520 次','160 次'],0,'4 × 0.8 × 0.2 ÷ 0.04² = 400 次，400 − 120 = 280 次。'],
+ ['若四个工位的时间为 16、19、11、20 秒，生产线平衡率为多少？',['75.00%','86.84%','82.50%','80.00%'],2,'瓶颈周期变成 20 秒，66 ÷ (4 × 20) × 100% = 82.50%。']
+];
+function motherCard(s,i){
+ const [q,choices,correct,why]=variants[i];
+ return `<article class="stack-sm" style="border-top:1px solid var(--border);padding:18px 0">
+ <strong class="text-teal">母题 0${i+1} · ${s.group}</strong><p>${s.title}</p>
+ <form class="hero-cta-row" data-mother="${i}"><input class="select-clean" aria-label="母题 ${i+1} 答案" inputmode="decimal" placeholder="填数字" required><span>${['秒','次','%'][i]}</span><button class="btn btn-primary">核对答案</button></form>
+ <div role="status"></div><details><summary>查看公式、代入与易错点</summary>${s.blocks[0].html}</details>
+ <details><summary>单选变式 · 自拟</summary><p>${q}</p><div class="stack-sm">${choices.map((c,j)=>`<button class="btn btn-surface" data-variant="${i}:${j}">${'ABCD'[j]}. ${c}</button>`).join('')}</div><p role="status"></p></details></article>`;
+}
+document.addEventListener('submit',e=>{
+ const f=e.target.closest('[data-mother]');if(!f)return;
+ e.preventDefault();
+ const i=+f.dataset.mother,raw=f.querySelector('input').value.trim().normalize('NFKC').replace([/秒$|s$/i,/次$/,/%$/][i],'').trim();
+ f.nextElementSibling.textContent=/^[0-9]+(?:[.][0-9]+)?$/.test(raw)&&Number(raw)===[37.26,734,77.27][i]?'正确！可以试试下面的单选变式。':['再检查一致性系数的负号和宽放率。','取 z = 2，先向上取整，再减去已观察的 100 次。','用最长工序时间，结果填百分数并保留两位小数。'][i];
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-variant]');if(!b)return;
+ const [i,j]=b.dataset.variant.split(':').map(Number),v=variants[i];
+ b.parentElement.nextElementSibling.textContent=(j===v[2]?'正确。':'再算一遍，正确选项为 '+ 'ABCD'[v[2]]+'。')+v[3];
+});
 const symbols=['○','→','□','D','▽'],names=['加工','搬运','检查','等待','储存'];
 const before=[['车削外圆',4,0,0],['送检验台',2,24,1],['排队候检',5,0,3],['量外径',1,0,2],['送包装台',1,12,1],['装盒',2,0,0],['送成品库',2,18,1],['入库登记后受控保管',0,0,4]];
 const after=[before[0],before[3],['移至相邻包装台',1,4,1],before[5],before[6],before[7]];
@@ -4601,8 +4630,8 @@ function lab(){
  <div class="hero-cta-row"><button class="btn btn-primary" id="checkflow">核对符号</button><button class="btn" id="clearflow">清空图线</button></div>
  <textarea class="exam-sa-textarea" aria-label="改善分析" placeholder="统计次数、时间和距离。哪些搬运或等待可取消？哪些工位可合并、重排或简化？写出改善后的流程及节约量。"></textarea>
  <details><summary>查看现状图、改善图和分析示例</summary><p>${solution}</p>${keyCharts()}<p>先问为什么要做、在哪里做、何时做、由谁做、怎么做，再考虑取消 E、合并 C、重排 R、简化 S。题设没有规定改善后的距离，其他合理方案也可。</p></details></div>
- <div class="card card-pad stack-md"><h2>计算 · 3 题 / 15 分</h2><p>以下为自拟练习。考试复习请优先核对学习通作业。</p>
- ${calculations.map((s,i)=>`<div><p>${i+1}. ${s.title}</p><details><summary>对照计算过程</summary>${s.blocks[0].html}</details></div>`).join('')}<button class="btn" data-goto-tab="atlas">打开知识图谱与计算器</button></div>`;
+ <div class="card card-pad stack-md"><h2>计算 · 3 题 / 15 分</h2><p>学习通作业原题按填空练习，每题另附一道改编单选。计算口径和答案供练习参考。</p>
+ ${calculations.map(motherCard).join('')}<details><summary>拓展 · 旧版 3 道自拟计算题</summary>${extraCalculations.map((s,i)=>`<div><p>${i+1}. ${s.title}</p><details><summary>对照计算过程</summary>${s.blocks[0].html}</details></div>`).join('')}</details><button class="btn" data-goto-tab="atlas">打开知识图谱与计算器</button></div>`;
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-mark]');
@@ -6216,7 +6245,7 @@ if(tier){state.tier=tier.dataset.tier;state.scope='all';state.quizCat='all';rebu
 const focus=e.target.closest('[data-focus]')?.dataset.focus;
 if(focus==='topics')state.saFilter='学习通讨论';
 if(['single','multi'].includes(focus)){state.tier='core';state.scope=focus;state.quizCat='all';rebuildOrder();}
-if(focus==='calc')setTimeout(()=>$('view-lab').lastElementChild.scrollIntoView({block:'start'}),300);
+if(focus==='calc'){switchTab('lab');$('view-lab').lastElementChild.style.scrollMarginTop='100px';$('view-lab').lastElementChild.scrollIntoView({block:'start',behavior:'instant'});return;}
 
     const tabBtn = e.target.closest('[data-tab]');
     if (tabBtn && (tabBtn.classList.contains('nav-item') || tabBtn.classList.contains('m-nav-tab'))) {
