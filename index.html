@@ -1402,27 +1402,65 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 
 /* ==================== KNOWLEDGE ATLAS ==================== */
-.mindmap-wrap {
-  overflow-x: auto;
-  padding: 8px 0;
-}
-.mindmap-svg {
-  width: 100%;
-  min-width: 720px;
-  height: auto;
-  display: block;
-}
-.mm-node { cursor: pointer; transition: opacity 0.14s ease; }
-.mm-node:hover rect { stroke-width: 2.2; filter: brightness(0.97); }
-.mm-detail-bar {
-  margin-top: 10px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--surface);
-  border: 1px solid var(--primary-border);
-  font-size: 13px;
-  line-height: 1.6;
-}
+#ieTree{--wire:var(--border);--tone:#215ac4;padding:6px 0 0}
+#ieTree button{font:inherit;font-size:14px;font-weight:700;color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 5px;line-height:1.45;transition:background .16s,border-color .16s}
+#ieTree button:hover{border-color:var(--tone);background:var(--surface)}
+#ieTree button[aria-pressed=true]{background:var(--tone);color:white;border-color:var(--tone);box-shadow:0 4px 12px #10265321}
+#ieTree small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:2px}
+#ieTree button[aria-pressed=true] small{color:#fff}
+.ieRoot{display:flex;align-items:center;justify-content:center;gap:10px}
+#ieTree .ieRoot button{padding:8px 16px}
+#ieTree .ieRoot button:nth-child(2){border:2px solid var(--tone)}
+.ieFork{display:grid;grid-template-columns:1fr 1.36fr;gap:16px;padding-top:24px;position:relative}
+.ieFork:before,.ieLane:before{content:"";position:absolute;top:0;left:50%;height:12px;border-left:2px solid var(--wire)}
+.ieFork:after{content:"";position:absolute;top:12px;left:21%;right:29%;border-top:2px solid var(--wire)}
+.ieLane{--tone:#08756c;background:color-mix(in srgb,var(--tone) 6%,var(--card));border:1px solid color-mix(in srgb,var(--tone) 22%,var(--card));border-radius:15px;padding:12px;position:relative}
+.ieLane:last-child{--tone:#5744b6}
+.ieLane:before{top:-13px}
+.ieLane h3{display:flex;align-items:center;gap:9px;font-size:16px;margin:0 0 10px}
+.ieLane h3:before{content:"";width:5px;height:16px;border-radius:9px;background:var(--tone)}
+.ieNodes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;height:calc(100% - 32px)}
+.ieLane:last-child .ieNodes{grid-template-columns:repeat(6,1fr)}
+.ieLane:last-child button{grid-column:span 2}
+.ieLane:last-child button:nth-child(n+4){grid-column:span 3}
+#ieTree .ieLane button[data-node=rating]{border-style:dashed}
+#mm-detail-bar{line-height:1.7;font-size:14px;scroll-margin-top:90px}
+.ieIntro{padding:18px 0 14px}
+.ieIntro span{font-size:13px;font-weight:700;color:var(--primary)}
+.ieIntro h3{font-size:clamp(19px,2vw,25px);line-height:1.45;margin:4px 0}
+.ieIntro p,.ieText p{margin:0;color:var(--fg-soft)}
+.ieGrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.ieText p{display:flex;gap:10px;padding:11px 0;border-top:1px solid var(--border-soft)}
+.ieText em{font:bold 13px monospace;color:var(--teal);padding-top:5px}
+.ieText b{color:var(--fg)}
+.ieExample{background:var(--surface);border:1px solid var(--border);padding:16px;border-radius:14px}
+.ieExample>b{display:block;color:var(--teal);margin-bottom:8px}
+.ieExample summary{margin-top:12px;color:var(--primary);cursor:pointer;font-size:13px}
+.ieSteps,.ieLinks,.ieMeter,.ieAdjust{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0}
+.ieSteps b{background:var(--primary-soft);color:var(--primary);border-radius:6px;padding:4px 7px;font-size:13px}
+.ieSteps b+b:before{content:"→ ";opacity:.7}
+.ieAdjust input{flex:1;min-width:80px;width:80px;accent-color:var(--primary)}
+.ieMeter{gap:3px;flex-wrap:nowrap}
+.ieMeter i{font-size:12px;background:#2855ac;color:white;text-align:center;padding:10px 0;border-radius:5px;font-style:normal}
+.ieMeter i:nth-of-type(2){background:#09746c}
+.ieMeter i.idle{background:repeating-linear-gradient(-45deg,var(--surface),var(--surface) 5px,var(--border) 6px,var(--border) 7px);color:var(--fg)}
+.ieResult b{color:var(--primary);font-size:17px}
+.ieCheck{background:var(--primary-soft);border-radius:12px;padding:14px 16px;margin-top:16px}
+.ieCheck .ieLinks{margin-bottom:0}
+.ieCheck [data-result=ok]{background:#096959;color:white}
+.ieCheck [data-result=retry]{background:#a84916;color:white}
+#ieAnswer:not(:empty){margin-top:12px}
+@media(max-width:1120px){.ieFork,.ieGrid{grid-template-columns:1fr;gap:10px}.ieFork{padding-top:12px}.ieFork:after,.ieLane:before{display:none}.ieLane{padding:10px}.ieNodes{height:auto}#ieTree button{padding:7px 2px}.ieLane h3{margin-bottom:7px}}
+@media(max-width:560px){#ieTree .ieRoot button{font-size:12px;padding:7px 6px}.ieRoot{gap:4px}#ieTree button{font-size:13px}#ieTree small{font-size:11px}.ieLane{padding:8px}.ieExample{padding:12px}.ieNodes{gap:4px}.ieIntro{padding-top:10px}}
+@media print{.ieCheck,.ieAdjust input{display:none}.ieGrid{display:block}.ieExample{break-inside:avoid}}
+
+#ieNext{float:right;margin:0 0 6px 10px}
+#iePrompt .ieLinks{clear:both;padding-top:3px}
+#iePrompt .btn{white-space:normal;text-align:left;height:auto}
+.ieCheck{display:flow-root}
+#ieTree .mm-node{cursor:pointer}
+.ieExample details p{margin:8px 0}
+
 .symbol-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2295,76 +2333,11 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
         <section id="view-atlas" class="stack-lg hidden">
           <div class="card card-pad stack-sm">
             <div class="section-title-row">
-              <h2 class="section-title">交互式知识架构图（点击节点查看核心考点）</h2>
+              <h2 class="section-title">交互式知识架构图</h2>
               <button type="button" class="btn btn-sm btn-primary-soft no-print" id="btn-atlas-print">打印速查手册</button>
             </div>
-            <div class="mindmap-wrap">
-              <svg class="mindmap-svg" viewBox="0 0 860 320" role="img" aria-label="基础工业工程知识架构图">
-                <!-- Connectors -->
-                <g stroke="var(--border)" stroke-width="2" fill="none">
-                  <path d="M 180 160 C 235 160, 235 52, 290 52" />
-                  <path d="M 180 160 C 235 160, 235 124, 290 124" />
-                  <path d="M 180 160 C 235 160, 235 196, 290 196" />
-                  <path d="M 180 160 C 235 160, 235 268, 290 268" />
-                  <path d="M 480 124 C 535 124, 535 52, 590 52" />
-                  <path d="M 480 124 C 535 124, 535 124, 590 124" />
-                  <path d="M 480 124 C 535 124, 535 196, 590 196" />
-                  <path d="M 480 124 C 535 124, 535 268, 590 268" />
-                </g>
-                <!-- Root -->
-                <g class="mm-node" data-node="ie">
-                  <rect x="16" y="128" width="164" height="64" rx="12" fill="var(--primary)" stroke="var(--primary)" stroke-width="1.5" />
-                  <text x="98" y="156" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">基础工业工程</text>
-                  <text x="98" y="176" text-anchor="middle" fill="rgba(255,255,255,0.88)" font-size="11">系统整体优化 · 降本增效</text>
-                </g>
-                <!-- Level 1 -->
-                <g class="mm-node" data-node="ie">
-                  <rect x="290" y="24" width="190" height="56" rx="10" fill="var(--card)" stroke="#1d4ed8" stroke-width="1.8" />
-                  <text x="385" y="48" text-anchor="middle" fill="var(--fg)" font-size="13" font-weight="700">IE 概论 &amp; 五大意识</text>
-                  <text x="385" y="66" text-anchor="middle" fill="var(--muted)" font-size="11">33选择 · 简答#05</text>
-                </g>
-                <g class="mm-node" data-node="wr">
-                  <rect x="290" y="96" width="190" height="56" rx="10" fill="var(--card)" stroke="#0f766e" stroke-width="2" />
-                  <text x="385" y="120" text-anchor="middle" fill="var(--fg)" font-size="13" font-weight="700">工作研究（核心支柱）</text>
-                  <text x="385" y="138" text-anchor="middle" fill="var(--muted)" font-size="11">20选择 · 简答#06/#07/#08</text>
-                </g>
-                <g class="mm-node" data-node="site">
-                  <rect x="290" y="168" width="190" height="56" rx="10" fill="var(--card)" stroke="#be185d" stroke-width="1.8" />
-                  <text x="385" y="192" text-anchor="middle" fill="var(--fg)" font-size="13" font-weight="700">5S / 定置 / 目视 / 浪费</text>
-                  <text x="385" y="210" text-anchor="middle" fill="var(--muted)" font-size="11">21选择 · 简答#02/#03/#04</text>
-                </g>
-                <g class="mm-node" data-node="mod">
-                  <rect x="290" y="240" width="190" height="56" rx="10" fill="var(--card)" stroke="#d97706" stroke-width="1.8" />
-                  <text x="385" y="264" text-anchor="middle" fill="var(--fg)" font-size="13" font-weight="700">PTS / MOD / 标准资料</text>
-                  <text x="385" y="282" text-anchor="middle" fill="var(--muted)" font-size="11">24选择 · 1MOD=0.129s</text>
-                </g>
-                <!-- Level 2 -->
-                <g class="mm-node" data-node="proc">
-                  <rect x="590" y="24" width="248" height="56" rx="10" fill="var(--surface)" stroke="#2563eb" stroke-width="1.6" />
-                  <text x="714" y="48" text-anchor="middle" fill="var(--fg)" font-size="13" font-weight="700">程序分析（○ □ → D ▽）</text>
-                  <text x="714" y="66" text-anchor="middle" fill="var(--muted)" font-size="11">工艺 / 流程 / 布置经路 · 18选择</text>
-                </g>
-                <g class="mm-node" data-node="motion">
-                  <rect x="590" y="96" width="248" height="56" rx="10" fill="var(--surface)" stroke="#0d9488" stroke-width="1.6" />
-                  <text x="714" y="120" text-anchor="middle" fill="var(--fg)" font-size="13" font-weight="700">操作与动作分析（18动素）</text>
-                  <text x="714" y="138" text-anchor="middle" fill="var(--muted)" font-size="11">人机/联合/双手 · 动作经济 · 简答#01/#09</text>
-                </g>
-                <g class="mm-node" data-node="time">
-                  <rect x="590" y="168" width="248" height="56" rx="10" fill="var(--surface)" stroke="#7c3aed" stroke-width="1.6" />
-                  <text x="714" y="192" text-anchor="middle" fill="var(--fg)" font-size="13" font-weight="700">作业测定与时间研究</text>
-                  <text x="714" y="210" text-anchor="middle" fill="var(--muted)" font-size="11">秒表测时 / 工作抽样 / 宽放 · 43选择</text>
-                </g>
-                <g class="mm-node" data-node="wr">
-                  <rect x="590" y="240" width="248" height="56" rx="10" fill="var(--surface)" stroke="#0f766e" stroke-width="1.6" />
-                  <text x="714" y="264" text-anchor="middle" fill="var(--fg)" font-size="13" font-weight="700">改善工具：5W1H + ECRS</text>
-                  <text x="714" y="282" text-anchor="middle" fill="var(--muted)" font-size="11">取消 · 合并 · 重排 · 简化（简答#08）</text>
-                </g>
-              </svg>
-            </div>
-            <div class="mm-detail-bar" id="mm-detail-bar"></div>
-          </div>
-
-          <!-- 5 Process Symbols + ECRS -->
+            <p class="text-muted" style="font-size:13px;margin:0">点选分支，跟着轴套从车间路线看到单个动作，再为作业定时。</p><div id="ieTree" aria-label="点击专题切换案例"></div><div id="mm-detail-bar"></div></div>
+<!-- 5 Process Symbols + ECRS -->
           <div class="card card-pad stack-sm">
             <h3 class="section-title">程序分析 5 大标准符号速查</h3>
             <div class="symbol-grid">
@@ -4532,6 +4505,65 @@ const KNOWLEDGE_NODES = [
   }
 ];
 
+const legacyNotes=Object.fromEntries(KNOWLEDGE_NODES.map(n=>[n.id,n.bullets]));
+// Each lesson connects a concept, one workshop decision and the matching chapter tests.
+const lessons={
+ wr:['工作研究','先改方法，再定时间','轴套交货慢，先查清时间花在哪里。方法研究负责改善做法，作业测定用时间数据检验改善效果。',['现状记录｜跟踪轴套，找搬运、排队和重复动作。','方法改善｜用 5W1H 追问原因，再用 ECRS 取消、合并、重排、简化。','制定标准｜固定新方法，在规定条件下重新定时。方法改变，旧定额也要复核。'],[112,114,116,117],'更换夹具改变了操作步骤，能直接沿用原定额吗？',['可以，产品相同','先复核方法和时间'],1,'夹具改变了作业内容，原工时的适用条件可能已经改变。'],
+ proc:['程序分析','看全程，找多余环节','跟着一件轴套走。题目问的是工序先后、途中等待，还是车间布局？选图取决于要记录的信息。',['工艺程序图｜只抓加工 ○ 与检验 □ 两条主线，看工艺顺序和装配关系。','流程程序图｜跟人或物逐步记录 ○ → □ D ▽。候检是等待，入库受控保管才是储存。','布置与经路分析｜在平面布置图上标出路线，寻找折返、交叉与长距离搬运。'],[119,120,121,122,123,124,125],'要统计候检时间和搬运次数，该画哪张图？',['工艺程序图','流程程序图','平面布置图'],1,'流程程序图能同时记录搬运、等待和其他三类活动。'],
+ op:['作业分析','看工位，找配合空档','站在车床旁，把参与者放到同一条时间轴上。比较谁在工作、谁在等，判断能否把准备工作移到空闲段。',['人机作业分析｜一个人和机器怎样配合？按同一周期分别算忙时占比。','联合作业分析｜多人协同加工或装箱，查谁在等谁、如何重新分工。','双手作业分析｜并排记录左右手。左手一直扶零件，可试用夹具固定。'],[126,127,128,129,130,131,133],'两名工人合装一箱，想消除互相等待，选什么？',['联合作业分析','双手作业分析','经路分析'],0,'关注的是两名工作人员在同一周期里的配合。'],
+ motion:['动作分析','看动素，找多余动作','再靠近一步，观察工人如何拿起量规。双手作业图看左右手是否协调，动素分析继续拆到寻找、握取、移物等动作。',['有效动素｜例如伸手 TE、握取 G、移物和使用。尽量缩短距离，避免不必要的用力。','辅助动素｜寻找、选择、定位等。工具定置、按使用顺序摆放，可减少寻找与选择。','无效动素｜如持住 H、可避免延迟。优先用夹具替代持住，保留必要休息。'],[134,135,136,137,138,139,140],'工人反复翻找量规，最直接的改善是什么？',['加快检验速度','减少必要休息','量规定置并标识'],2,'把量规放在固定位置，直接减少寻找和选择。'],
+ time:['秒表时间研究','实测一件要多久','作业测定的目标是确定标准时间。秒表法适合方法稳定、重复出现、可分成操作单元的作业。',['测之前｜记录方法与条件，划分装夹、测量、卸件等单元，明确起止点。','测之中｜多次计时，核查并处理异常记录，求各单元代表性观测时间。','测之后｜按作业速度评定得正常时间，再按题设加宽放。各单元若频次不同，要按每件出现次数合成。'],[141,142,143,145,147],'观测 30 秒，评比系数 1.08，哪一个是正常时间？',['30 秒','32.40 秒','37.26 秒'],1,'正常时间已评比、未加宽放。37.26 秒是再按正常时间加 15% 宽放的结果。'],
+ rating:['作业评定','把实际速度换成正常速度','同一方法下，熟练工做得快，实测时间可能偏短。评定把速度差异校正到正常水平，是秒表测时中的一步。',['平准化法（西屋法）｜评比系数 = 1 + 熟练 + 努力 + 工作环境 + 一致性。四项带符号相加。','方向判断｜评比系数大于 1 表示被测者快于正常速度，换算后的正常时间会比观测时间长。','宽放另算｜私事、疲劳和必要延迟等由宽放处理，不计入上述四项。'],[142,143,144,146],'哪一项不属于平准化评定的四个因素？',['一致性','工作环境','疲劳宽放'],2,'疲劳宽放在正常时间基础上另行处理。'],
+ sample:['工作抽样','用随机快照估计比例','想估计整班设备开动率，可在随机时刻记录运行或停机。一次快照代表一个状态，不能直接给出单件连续加工时间。',['估比例｜开动率 p = 运行观察次数 ÷ 总观察次数。避免按固定生产节奏去观察。','定样本量｜绝对精度 E 下，n = z²p(1−p)/E²。若给相对精度 r，则先换 E = rp。','防丢分｜总数向上取整，问还需多少次要扣除已测次数。题设的置信系数与管理界限的 3σ 含义不同。'],[148,149,150,151,152,153,154,182],'精度要求从 ±4% 收紧到 ±2%，其他条件不变，理论总样本量变为？',['4 倍','2 倍','一半'],0,'精度在分母中取平方，误差减半，理论样本量增至四倍。'],
+ mod:['预定时间标准 PTS','从基本动作合成时间','新工位还没投产，也可以按拟定的方法拆动作、查预定值。MOD 是 PTS 的一种，和按作业要素查企业标准资料有区别。',['拆动作｜把取量规拆成移动和抓取，把放回拆成移动和放置。移动 M 常与终结动作 G 或 P 配对。','查代码｜例如 M3 为小臂移动，G1 为简单抓取，P2 为需要一定注意的放置。代码取决于实际动作条件。','换单位｜本例 1 MOD = 0.129 秒，1 TMU = 0.036 秒。预定值无需另做速度评比。'],[155,156,157,158,160,161,162],'看到 M3G1、M3P2 并按 MOD 换算，依据是什么？',['实测秒表读数','预定动作时间','随机状态比例'],1,'查的是动作级时间。标准资料通常直接查装夹等作业要素。'],
+ std:['标准资料法','从已有要素合成新工时','同类轴套换了长度。若设备、工艺、方法和参数范围仍匹配，可复用已有的装夹、加工和卸件时间资料。',['先建库｜明确范围，收集测时或 PTS 资料，统一条件与单位，整理成表格、曲线或公式，验证后使用。','再查用｜定量要素在适用范围内不随参数改变，如装夹。变量要素随长度等因素改变，如车削。逐项查值，乘频次再求和。','最后核口径｜已评比的正常时间不用再评比，合成后按题设加宽放。若查到的已是含宽放的标准时间，不能重复加。'],[163,164,165,184],'查表得到的已是各要素正常时间，下一步怎样做？',['重新做一次速度评比','按频次合成，再按题设加宽放','把所有时间都当作常量'],1,'正常时间已经过速度校正。标准资料法能提高制定速度和一致性，前提是资料适用。']
+};
+const buckets={op:'motion',rating:'time',sample:'time',std:'mod'};
+Object.entries(lessons).forEach(([id,[title,hint,summary,bullets]])=>{
+ const base=KNOWLEDGE_NODES.find(n=>n.id===(buckets[id]||id));
+ const n={...base,id,title,summary,bullets,saIds:({op:[8,9],motion:[1],rating:[],sample:[],std:[]})[id]||base.saIds};
+ if(buckets[id])KNOWLEDGE_NODES.push(n);
+ else Object.assign(base,n);
+});
+const branches=[['方法研究','怎样做更好',['proc','op','motion']],['作业测定','需要多久',['time','rating','sample','mod','std']]];
+const caption={proc:'全流程',op:'人与设备',motion:'基本动素',time:'直接 · 计时',rating:'↳ 计时中的一步',sample:'直接 · 估比例',mod:'间接 · 查动作',std:'间接 · 查要素'};
+const shortName={mod:'PTS / MOD',time:'秒表测时',std:'标准资料法'};
+function mapButton(id){
+ const title=shortName[id]||lessons[id]?.[0]||({ie:'工业工程概论',site:'现场管理 · 5S'})[id];
+ return `<button type="button" class="mm-node" data-node="${id}" aria-pressed="false">${title}${caption[id]?'<small>'+caption[id]+'</small>':''}</button>`
+}
+function buildMap(){
+ document.getElementById('ieTree').innerHTML=`<div class="ieRoot">${mapButton('ie')}${mapButton('wr')}${mapButton('site')}</div><div class="ieFork">${branches.map(([name,desc,ids],i)=>`<section class="ieLane"><h3>${name} <small>${desc}</small></h3><div class="ieNodes">${ids.map(mapButton).join('')}</div></section>`).join('')}</div>`;
+}
+const flowChips=s=>'<div class="ieSteps">'+s.split('|').map(x=>'<b>'+x+'</b>').join('')+'</div>';
+const miniRange=(label,min,max,step,value,unit,kind)=>`<label class="ieAdjust">${label}<input aria-label="${label}" type="range" min="${min}" max="${max}" step="${step}" value="${value}" data-case="${kind}"><strong>${value}${unit}</strong></label><div class="ieResult" aria-live="polite">${caseResult(kind,value)}</div>`;
+function caseResult(id,x){
+ if(id==='std')return `<svg viewBox="0 0 320 104" width="100%" role="img" aria-label="长度 ${x} 毫米的轴套示意图" style="max-height:125px;display:block">
+ <defs><linearGradient id="steelIE" x2="0" y2="1"><stop stop-color="#415d82"/><stop offset=".26" stop-color="#d6e7fb"/><stop offset=".48" stop-color="#9db5d0"/><stop offset="1" stop-color="#395376"/></linearGradient></defs>
+ <path d="M28 12h${x*2}a14 29 0 0 1 0 58H28a14 29 0 0 1 0 -58" fill="url(#steelIE)" stroke="#345578"/>
+ <ellipse cx="${28+2*x}" cy="41" rx="14" ry="29" fill="#c9ddf4" stroke="#345578"/>
+ <ellipse cx="${28+2*x}" cy="41" rx="8" ry="19" fill="#283f5e"/>
+ <path d="M6 41H311" stroke="#7698b7" stroke-dasharray="9 4 2 4"/>
+ <path d="M28 75v17m0 -6h${2*x}m0 -11v17" stroke="currentColor" fill="none"/>
+ <rect x="${x-6}" y="76" width="68" height="22" rx="5" fill="var(--surface)"/><text x="${x+28}" y="91" text-anchor="middle" font-size="13" fill="currentColor">${x} mm</text></svg><div class="ieMeter"><i style="flex:4">装夹 4</i><i style="flex:${x/5}">车削 ${x/5}</i><i style="flex:3">卸件 3</i></div>正常时间 = 4 + 0.2 × ${x} + 3 = <b>${7+x/5} 秒</b><br>按正常时间加 15% 宽放 → <b>${((7+x/5)*1.15).toFixed(2)} 秒 / 件</b>`;
+ if(id==='sample'){const n=Math.ceil(7500/(x*x));return '总观测次数 = ⌈4 × 0.75 × 0.25 ÷ '+(x/100).toFixed(2)+'²⌉ = '+n+' 次<br>还需 <b>'+(n-100)+' 次</b>，已扣除最初的 100 次。'}
+ if(id==='rating')return '评比系数 = 1 + 0.03 + 0.05 + 0.02 '+(x<0?'−':'+')+' '+(Math.abs(x)/100).toFixed(2)+' = <b>'+((110+x)/100).toFixed(2)+'</b><br>正常时间 = 30 × '+((110+x)/100).toFixed(2)+' = <b>'+((110+x)*.3).toFixed(2)+' 秒</b>';
+ return '正常时间 32.40 秒 + 宽放 '+(32.4*x/100).toFixed(2)+' 秒 = <b>'+(32.4*(1+x/100)).toFixed(2)+' 秒</b>';
+}
+function visual(id){
+ switch(id){
+ case 'std':return '轴套车削 · 示例资料，每项一次，单位为秒。长度 L 在 40–120 mm 内，车削时间为 0.2L。'+miniRange('长度 L',40,120,10,70,' mm',id);
+ case 'rating':return '学习通母题 · 前三项不变，拖动一致性系数（用百分数表示）。'+miniRange('一致性',-4,4,1,-2,'%',id);
+ case 'sample':return '学习通母题 · 100 次观察中运行 75 次，取 z = 2。试着提高精度要求。'+miniRange('绝对精度 ±',2,6,1,3,'%',id);
+ case 'time':return flowChips('观测 30 s|× 1.08 评比|正常 32.40 s')+miniRange('宽放率',0,30,1,15,'%',id);
+ case 'op':return '同一周期 10 分钟 · 蓝色为忙，斜纹为闲。假设工人只负责装卸。'+['人','机'].map((t,i)=>`<div class="ieMeter"><strong>${t}</strong><i class="${i?'idle':''}" style="flex:2">${i?'等':'装'} 2</i><i class="${i?'':'idle'}" style="flex:6">${i?'自动加工':'等待'} 6</i><i class="${i?'idle':''}" style="flex:2">${i?'等':'卸'} 2</i></div>`).join('')+'人员利用率 4/10 = 40%，机器利用率 6/10 = 60%。可考虑把下一件的备料移到中间 6 分钟。';
+ case 'proc':return '跟踪一件轴套 · 现状 17 分钟 / 54 米'+flowChips('○ 车削|→ 送检|D 候检|□ 检验|→ 送装|○ 装盒|→ 入库|▽ 保管')+'改为机旁检验并缩短路线，示例降至 10 分钟 / 22 米。<button class="btn btn-sm" data-goto-tab="lab">动手画图 →</button>';
+ case 'motion':return '改善前 · 量规混放'+flowChips('寻找|选择|伸手|握取|移物')+'改善后 · 为常用量规设专位'+flowChips('伸手|握取|移物');
+ case 'mod':return '单手顺次取放 · 假设动作代码如下'+flowChips('M3 小臂|G1 抓取|M3 小臂|P2 放置')+'(3 + 1 + 3 + 2) × 0.129 = <b>1.161 秒</b>，未含宽放。';
+ default:return '同一批轴套，换个问题就要换方法。'+flowChips('走了多远？|程序分析')+flowChips('谁在等谁？|作业分析')+flowChips('每件定几秒？|作业测定');
+ }
+}
+
 const CONFUSION_ROWS = [
   ['方法研究 vs 作业测定', '解决“怎样做更好”，包含程序/操作/动作分析；是前提', '解决“按规定方法做需要多久”，包含秒表/抽样/PTS/标准资料；是依据'],
   ['工艺程序分析 vs 流程程序分析', '只记录加工(○)和检验(□)，宏观把握产品制造全貌', '记录全部五类活动(○□→D▽)，对象可为产品、材料或人员(人型)'],
@@ -4715,7 +4747,7 @@ saFilter:'学习通讨论',
     errataFilter: 'all',
     // Misc
     examDate: '',
-    activeNode: 'wr'
+    activeNode: 'std'
   };
 
   let activeExam = null;
@@ -5898,26 +5930,49 @@ activeExam.sas.map((sa,i)=>`${sa.id===201?'<h3 class="section-title">四、计�
   }
 
   // ==================== VIEW 5: KNOWLEDGE ATLAS & CALCULATORS ====================
-  function renderNodeDetail(nodeId) {
-    state.activeNode = nodeId;
-    const node = KNOWLEDGE_NODES.find((n) => n.id === nodeId) || KNOWLEDGE_NODES[0];
-    const saBtns = node.saIds.map((sid) => {
-      const s = SA_MAP.get(sid);
-      return `<button type="button" class="btn btn-sm btn-teal-soft" data-goto-sa="${sid}">简答 #${s.num}</button>`;
-    }).join('');
-    $('mm-detail-bar').innerHTML = `
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-        <strong style="font-size:15px;color:${node.color};">${esc(node.title)}</strong>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          ${saBtns}
-          <button type="button" class="btn btn-sm btn-primary-soft" data-drill-cat="${esc(node.cat)}">去刷本章节选择题 →</button>
-        </div>
-      </div>
-      <p style="margin:0 0 6px;">${esc(node.summary)}</p>
-      <ul style="margin:0;padding-left:18px;font-size:12.5px;color:var(--fg-soft);">${node.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`;
-  }
+  function renderNodeDetail(id){
+ const node=KNOWLEDGE_NODES.find(n=>n.id===id)||KNOWLEDGE_NODES[1];
+ id=state.activeNode=node.id;
+ document.querySelectorAll('#ieTree [data-node]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.node===id)));
+ const l=lessons[id], [title,hint,summary,bullets,questions,quiz,choices,correct,why]=l||[node.title,'',node.summary,node.bullets,id==='site'?[174,175,189]:[104,105,106]];
+ const side=branches[0][2].includes(id)?'方法研究':branches[1][2].includes(id)?'作业测定':'基础概念';
+ $('mm-detail-bar').innerHTML=`
+ <div class="ieIntro"><span>${side}　/　${title}</span><h3>${hint||title}</h3><p>${summary}</p></div>
+ <div class="ieGrid"><div class="ieText">${bullets.map((s,j)=>{const [k,d]=s.split('｜');return `<p><em>0${j+1}</em><span>${d?'<b>'+k+'</b>　'+d:k}</span></p>`}).join('')}</div>
+ <div class="ieExample"><b>${l?'车间实例 · 轴套生产':'关联复习'}</b><div>${l?visual(id):flowChips(id==='site'?'整理|整顿|清扫|清洁|素养':'人|物料|设备|能源|信息')}</div>
+ ${l?`<details><summary>展开原有考点与易混概念</summary>${(legacyNotes[buckets[id]||id]||[]).map(b=>'<p>'+b+'</p>').join('')}</details>`:''}</div></div>
+ ${quiz?`<div class="ieCheck"><button class="btn btn-sm btn-surface" type="button" id="ieNext">换一道 ↻</button><div id="iePrompt"><b>随堂判断　</b>${quiz}<div class="ieLinks">${choices.map((s,i)=>`<button type="button" class="btn btn-sm" data-guess="${i}">${s}</button>`).join('')}</div><div role="status" id="ieAnswer"></div></div></div>`:''}
+ <div class="ieLinks no-print"><b>学习通练习</b>${questions.map(q=>`<button class="btn btn-sm btn-primary-soft" title="${esc(Q_MAP.get(q).stem)}" data-goto-mcq="${q}">#${q}</button>`).join('')}
+ ${node.saIds.map(s=>`<button class="btn btn-sm btn-teal-soft" data-goto-sa="${s}">简答 ${SA_MAP.get(s).num}</button>`).join('')}
+ <button class="btn btn-sm" data-drill-cat="${node.cat}">全章刷题 →</button></div>`;
+}
+$('mm-detail-bar').addEventListener('input',e=>{
+ const t=e.target,k=t.dataset.case;if(!k)return;
+ t.nextElementSibling.textContent=t.value+(k==='std'?' mm':'%');
+ t.parentElement.nextElementSibling.innerHTML=caseResult(k,+t.value);
+});
+$('mm-detail-bar').addEventListener('click',e=>{
+ const lesson=lessons[state.activeNode];
+ if(e.target.closest('#ieNext')){
+  const bank=lesson[4].map(n=>Q_MAP.get(n)).filter(q=>q.type==='single'&&q.answer.length===1);
+  const prompt=$('iePrompt');
+  const q=bank[Number(prompt.dataset.turn||0)%bank.length];
+  prompt.dataset.turn=Number(prompt.dataset.turn||0)+1;
+  prompt.dataset.qid=q.id;
+  prompt.innerHTML=`<b>章测试 #${q.id}　</b>${esc(q.stem)}<div class="ieLinks">${Object.entries(q.options).map(([k,v])=>`<button class="btn btn-sm" data-guess="${k}">${k}. ${esc(v)}</button>`).join('')}</div><div role="status" id="ieAnswer"></div>`;
+  return;
+ }
+ const b=e.target.closest('[data-guess]');if(!b)return;
+ const [, , , , , , choices,correct,why]=lessons[state.activeNode];
+ const q=Q_MAP.get(Number($('iePrompt').dataset.qid));
+ const ok=q?q.answer.includes(b.dataset.guess):+b.dataset.guess===correct;
+ b.parentElement.querySelectorAll('button').forEach(x=>x.removeAttribute('data-result'));
+ b.dataset.result=ok?'ok':'retry';
+ $('ieAnswer').textContent=(ok?'答对了。':'再想想。')+(q?q.explanation:why);
+});
+buildMap();
 
-  function updateCalculators() {
+function updateCalculators() {
     const obs = Math.max(0, parseFloat($('calc-obs').value) || 0);
     const rate = Math.max(0, parseFloat($('calc-rate').value) || 0) / 100;
     const allow = Math.max(0, parseFloat($('calc-allow').value) || 0) / 100;
@@ -6273,7 +6328,9 @@ state.tier='both';      state.scope = 'all';
     if (gotoSa) { jumpToSa(Number(gotoSa.dataset.gotoSa)); return; }
 
     const mmNode = e.target.closest('.mm-node');
-    if (mmNode) { renderNodeDetail(mmNode.dataset.node); return; }
+    if (mmNode) { renderNodeDetail(mmNode.dataset.node);
+      if ($('mm-detail-bar').getBoundingClientRect().top > window.innerHeight*.66) $('mm-detail-bar').scrollIntoView({block:'start',behavior:'smooth'});
+      return; }
 
     const saFav = e.target.closest('[data-sa-fav-id]');
     if (saFav) {
