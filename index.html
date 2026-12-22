@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>基础工业工程 · 全能考前复习网站（离线独立版）</title>
-  <meta name="description" content="基础工业工程全能复习工作台：整合189道精校选择题（147单选+42多选，31处原卷勘误）与9道高频简答题（含挖空默背、自测评分、联合作业ECRS交互甘特图模拟器、期末全真模考、知识图谱与工时计算器），零外链纯原生离线运行。" />
+<meta name="description" content="基础工业工程期末复习，学习通章测试与讨论、流程程序图练习、计算和五题型模拟卷。">
   <style>
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -1799,7 +1799,28 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
 }
 .print-only-header { display: none; }
 
-  </style>
+  .weights{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.weights button{border:1px solid var(--border);border-top:4px solid var(--tone);border-radius:12px;background:var(--card);color:var(--fg);padding:14px;text-align:left;cursor:pointer}
+.weights button:hover{background:var(--surface-hover)}
+.weights span,.plate small{display:block;color:var(--muted);font-size:12px}
+.weights strong{font-size:22px;display:block;margin-top:4px}
+.legend{background:var(--primary-soft);color:var(--fg-soft);padding:12px 16px;border-radius:12px;font-size:14px;line-height:1.8}
+#view-lab summary{color:var(--primary);font-weight:700;cursor:pointer;padding:10px 0}
+#view-lab p,#view-lab details{line-height:1.85}
+.plate{width:100%;max-width:720px;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:12px auto;background:var(--card);font-size:13px;--col:39%}
+.plate .row{display:grid;grid-template-columns:var(--col) repeat(5,1fr);align-items:center;height:50px;border-bottom:1px solid var(--border-soft);line-height:1.2;text-align:center}
+.plate .row>span:first-child{text-align:left;padding-left:8px}
+.plate .head{height:36px;background:var(--surface);font-size:12px;font-weight:bold}
+.track{position:relative}
+.plate .track svg{position:absolute;left:var(--col);width:calc(100% - var(--col));height:100%;top:0;color:var(--primary);pointer-events:none}
+.plate button{justify-self:center;position:relative;border:0;width:min(100%,42px);height:42px;border-radius:50%;background:transparent;color:var(--muted);font:18px Arial;cursor:pointer}
+.plate button:disabled{cursor:default}
+.plate button:not(:disabled):hover{background:var(--primary-soft)}
+.plate button[aria-pressed=true],.plate button[aria-pressed=true]:hover{background:var(--primary);color:white;font-weight:bold}
+#view-lab .card{min-width:0}
+#view-lab h2,#view-lab p{margin:0}
+@media(max-width:650px){.weights{gap:4px}.weights button{padding:9px 1px;text-align:center}.weights strong{font-size:16px}.weights span{font-size:11px}.plate,.plate .head,.plate small{font-size:11px}.plate .row>span:first-child{padding-left:3px}.plate button{height:32px;max-width:32px}#view-lab .card{padding:12px}}
+</style>
 </head>
 <body>
   <div class="app-shell">
@@ -1822,14 +1843,14 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
         <button type="button" class="nav-item" data-tab="sa">
           <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
           <span class="nav-label">简答背诵</span>
-          <span class="nav-badge teal tabular" id="sb-sa-badge">0/9</span>
+          <span class="nav-badge teal tabular" id="sb-sa-badge">0/12</span>
         </button>
         <button type="button" class="nav-item" data-tab="quiz">
           <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
           <span class="nav-label">选择刷题</span>
           <span class="nav-badge primary tabular" id="sb-quiz-badge">0/189</span>
         </button>
-        <button type="button" class="nav-item" data-tab="exam">
+<button type="button" class="nav-item" data-tab="lab"><span class="nav-label">绘图与计算</span><span class="nav-badge teal">25 分</span></button>        <button type="button" class="nav-item" data-tab="exam">
           <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           <span class="nav-label">模拟考试</span>
           <span class="nav-badge primary" id="sb-exam-badge">100分</span>
@@ -1902,9 +1923,9 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
         <!-- Mobile Horizontal Nav -->
         <nav class="mobile-nav no-scrollbar" id="mobile-nav" aria-label="移动端主导航">
           <button type="button" class="m-nav-tab active" data-tab="dash">总览</button>
-          <button type="button" class="m-nav-tab" data-tab="sa">简答(9)</button>
+          <button type="button" class="m-nav-tab" data-tab="sa">简答(12)</button>
           <button type="button" class="m-nav-tab" data-tab="quiz">刷题(189)</button>
-          <button type="button" class="m-nav-tab" data-tab="exam">模考</button>
+<button class="m-nav-tab" data-tab="lab">绘图计算</button>          <button type="button" class="m-nav-tab" data-tab="exam">模考</button>
           <button type="button" class="m-nav-tab" data-tab="atlas">图谱</button>
           <button type="button" class="m-nav-tab" data-tab="review">错题收藏</button>
           <button type="button" class="m-nav-tab" data-tab="errata">勘误(31)</button>
@@ -1914,7 +1935,7 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
       <main class="page">
         <div class="print-only-header">
           <h1 style="margin:0;font-size:18pt;">基础工业工程 · 考前复习讲义</h1>
-          <p style="margin:4pt 0 0;font-size:10pt;color:#555;">包含 9 道核心简答题（含 5S 表与 ECRS 联合作业分析图）及配套精校选择题库汇总</p>
+          <p style="margin:4pt 0 0;font-size:10pt;color:#555;">包含 12 道简答题（含 5S 表与 ECRS 联合作业分析图）及配套精校选择题库汇总</p>
         </div>
 
         <!-- ==================== VIEW 1: DASHBOARD ==================== -->
@@ -1922,16 +1943,16 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
           <div class="hero-card">
             <div>
               <div class="hero-eyebrow">
-                <span>🎯 两份资料全景整合 · 离线独立运行</span>
+<span>期末复习　/　47 题 · 100 分</span>
               </div>
-              <h2 class="hero-title">基础工业工程 · 全能考前复习工作台</h2>
+<h2 class="hero-title">基础工业工程 · 考前复习</h2>
               <p class="hero-desc">
-                已完整汇总 <strong>189 道去重精校选择题</strong>（147 单选 + 42 多选，31 处勘误）与 <strong>9 道简答题参考答案</strong>（含 5S 对照表、ECRS 联合作业交互甘特图模拟器、挖空默背与采分点自评），一站式打通「学 → 练 → 测 → 查」。
+先刷学习通「章节」里的章测试 1（或章测试），再复述三道讨论题。计算回看学习通作业，绘图要会画现状图、分析浪费并提出改善。
               </p>
               <div class="hero-cta-row">
                 <button type="button" class="btn btn-primary btn-lg" data-goto-tab="quiz">继续刷选择题</button>
-                <button type="button" class="btn btn-teal btn-lg" data-goto-tab="sa">背诵 9 道简答题</button>
-                <button type="button" class="btn btn-surface btn-lg" data-goto-tab="exam">开始全真模拟考</button>
+<button class="btn btn-teal btn-lg" data-goto-tab="sa" data-focus="topics">背诵三道讨论题</button>
+<button class="btn btn-surface btn-lg" data-goto-tab="lab">练流程程序图</button>                <button type="button" class="btn btn-surface btn-lg" data-goto-tab="exam">开始期末模拟考</button>
               </div>
             </div>
 
@@ -1946,13 +1967,13 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
                 <h3>综合掌握度 <span class="tabular text-primary" id="hero-mastery-pct">0%</span></h3>
                 <p class="tabular" id="hero-ring-desc">
                   外环（蓝）选择进度：0 / 189<br />
-                  内环（青）简答熟记：0 / 9<br />
+                  内环（青）简答熟记：0 / 12<br />
                   数据自动保存于本机浏览器
                 </p>
               </div>
             </div>
           </div>
-
+<div class="weights"><button data-goto-tab="quiz" data-focus="single" style="--tone:#3868df"><span>单选 · 30 题</span><strong>30 分</strong></button><button data-goto-tab="quiz" data-focus="multi" style="--tone:#6884ce"><span>多选 · 10 题</span><strong>20 分</strong></button><button data-goto-tab="sa" data-focus="topics" style="--tone:#109587"><span>简答 · 3 题</span><strong>25 分</strong></button><button data-goto-tab="lab" data-focus="calc" style="--tone:#d49531"><span>计算 · 3 题</span><strong>15 分</strong></button><button data-goto-tab="lab" data-focus="draw" style="--tone:#9364cc"><span>绘图 · 1 题</span><strong>10 分</strong></button></div><div id="focusprogress" class="legend"></div>
           <div class="kpi-grid">
             <div class="card kpi-card" data-goto-tab="quiz">
               <div class="kpi-label"><span>选择题进度</span><span class="badge badge-primary">189 题</span></div>
@@ -1960,9 +1981,9 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
               <div class="kpi-sub tabular" id="kpi-mcq-acc">当前正确率 --</div>
             </div>
             <div class="card kpi-card" data-goto-tab="sa">
-              <div class="kpi-label"><span>简答题熟记</span><span class="badge badge-teal">9 题</span></div>
-              <div class="kpi-val tabular text-teal" id="kpi-sa-done">0 / 9</div>
-              <div class="kpi-sub tabular" id="kpi-sa-fuzzy">模糊 0 · 未学 9</div>
+              <div class="kpi-label"><span>简答题熟记</span><span class="badge badge-teal">12 题</span></div>
+              <div class="kpi-val tabular text-teal" id="kpi-sa-done">0 / 12</div>
+              <div class="kpi-sub tabular" id="kpi-sa-fuzzy">模糊 0 · 未学 12</div>
             </div>
             <div class="card kpi-card" data-goto-tab="review">
               <div class="kpi-label"><span>待攻克错题</span><span class="badge badge-err">错题本</span></div>
@@ -1994,22 +2015,22 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
                 <div class="sprint-step">
                   <div class="step-num">1</div>
                   <div>
-                    <h4>搭框架 + 排雷勘误</h4>
-                    <p>先花 15 分钟过「知识图谱与速查」与 31 处「原卷勘误」，避免背错原卷旧答案。</p>
+<h4>章测试 · 50 分</h4>
+<p>先完成必修单选和多选，结合勘误对照原判，再用选修补弱。</p>
                   </div>
                 </div>
                 <div class="sprint-step">
                   <div class="step-num">2</div>
                   <div>
                     <h4>刷透选择 + 挖空背简答</h4>
-                    <p>用「未做题」+「选项乱序」刷完 189 道选择并清空错题本；简答切到「挖空默背」逐空过关。</p>
+<p>复述 5S 推行、工业工程内涵、5S 宣传，再独立重做学习通计算作业。</p>
                   </div>
                 </div>
                 <div class="sprint-step">
                   <div class="step-num">3</div>
                   <div>
-                    <h4>ECRS 仿真 + 限时模考</h4>
-                    <p>亲手拖动第 08 题联合作业甘特图验算利用率，考前来一套「标准期末仿真卷」自评采分点。</p>
+<h4>画图改善与五题型模考</h4>
+<p>先画图、统计次数与时间，再写改善前后差值。最后限时完成标准卷。</p>
                   </div>
                 </div>
               </div>
@@ -2037,12 +2058,12 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
             </div>
           </div>
         </section>
-
+<section class="hidden stack-md" id="view-lab"></section>
         <!-- ==================== VIEW 2: SHORT ANSWERS ==================== -->
         <section id="view-sa" class="stack-md hidden">
           <div class="sa-note-banner">
-            <strong>资料说明（源自 PDF 简答题参考答案 3 页）：</strong>
-            按截图顺序整理。第 1、4、7 题按主题展开，第 2、3、5、6 题的后半句为推测补全，第 8、9 题按可辨内容转述。示例和数据用于练习，具体设问以老师原题为准。
+<strong>学习通讨论 · 3 题共 25 分</strong>
+题干按讨论区整理，答案供复习参考，单题自测按 10 分，标准卷三题合计 25 分。原资料 9 题保留在拓展区，部分题干由旧资料推测补全。
           </div>
 
           <div class="card card-pad-sm sa-toolbar no-print">
@@ -2063,7 +2084,7 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
           </div>
 
           <div class="chips-row no-scrollbar no-print" id="sa-filter-chips">
-            <button type="button" class="chip teal active" data-sa-filter="all">全部 (9)</button>
+<button class="chip teal" data-sa-filter="学习通讨论">学习通讨论 (3)</button><button class="chip teal" data-sa-filter="extra">拓展 (9)</button>            <button type="button" class="chip teal active" data-sa-filter="all">全部 (12)</button>
             <button type="button" class="chip teal" data-sa-filter="动作经济与浪费">动作经济与浪费 (2)</button>
             <button type="button" class="chip teal" data-sa-filter="5S与五大意识">5S与五大意识 (3)</button>
             <button type="button" class="chip teal" data-sa-filter="工作研究">工作研究 (2)</button>
@@ -2074,7 +2095,7 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
           </div>
 
           <div class="card card-pad-sm no-print" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-            <span style="font-size:13px;font-weight:600;" id="sa-progress-text" class="tabular">背诵进度：已熟记 0 / 9 · 模糊 0 · 未学 9</span>
+            <span style="font-size:13px;font-weight:600;" id="sa-progress-text" class="tabular">背诵进度：已熟记 0 / 12 · 模糊 0 · 未学 12</span>
             <div class="progress-track" style="max-width:260px;flex:1;min-width:140px;">
               <div class="progress-fill ok" id="sa-progress-bar" style="width:0%"></div>
             </div>
@@ -2086,13 +2107,15 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
         <!-- ==================== VIEW 3: MCQ QUIZ ==================== -->
         <section id="view-quiz" class="stack-md hidden">
           <div class="toolbar-stack no-print">
+<div class="chips-row" id="tier"><button class="chip" data-tier="core">必修 · 学习通 86</button><button class="chip" data-tier="extra">选修 · 103</button><button class="chip" data-tier="both">全部来源</button></div>
+<div class="text-muted" style="font-size:13px" id="tier-note"></div>
             <div class="chips-row no-scrollbar" id="scope-chips" role="tablist" aria-label="题型筛选">
               <button type="button" data-scope="all" class="chip scope-chip active">全部 (189)</button>
               <button type="button" data-scope="single" class="chip scope-chip">单选题 (147)</button>
               <button type="button" data-scope="multi" class="chip scope-chip">多选题 (42)</button>
               <button type="button" data-scope="unanswered" class="chip scope-chip" id="chip-unans-scope">未做题 (189)</button>
-              <button type="button" data-scope="orig" class="chip scope-chip">原文档 (103)</button>
-              <button type="button" data-scope="xuexitong" class="chip scope-chip">学习通新增 (86)</button>
+
+
               <button type="button" data-scope="errata" class="chip scope-chip">仅看勘误 (31)</button>
               <button type="button" data-scope="fav" class="chip scope-chip" id="chip-fav-scope">我的收藏 (0)</button>
               <button type="button" data-scope="wrong" class="chip scope-chip" id="chip-wrong-scope">重刷错题 (0)</button>
@@ -2224,15 +2247,15 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
         <section id="view-exam" class="stack-md hidden">
           <div id="exam-setup-view" class="stack-md">
             <div class="card card-pad">
-              <h2 style="margin:0;font-size:18px;font-weight:800;">全真模拟考试中心</h2>
-              <p style="margin:6px 0 0;font-size:13px;color:var(--muted);">选择一套组卷方案，交卷前隐藏答案，交卷后选择题自动批改（错题一键同步至错题本），简答题配备<strong>采分点自评清单</strong>算出真实总分！</p>
+              <h2 style="margin:0;font-size:18px;font-weight:800;">期末模拟考试中心</h2>
+<p>标准卷按考试通知组卷。时限为模拟设置，主观题按参考要点自评。其他卷为专项练习，可包含选修与拓展。</p>
             </div>
 
             <div class="preset-grid">
               <div class="card preset-card">
                 <div class="badges"><span class="badge badge-primary">推荐 · 期末仿真</span><span class="badge badge-cat">限时 60 分钟</span></div>
                 <h3>标准期末综合卷（100 分）</h3>
-                <p>随机抽取 30 道单选（2分/题）+ 10 道多选（2分/题）+ 2 道简答（10分/题），全面检验客观题与主观题实力。</p>
+<p>必修单选 30 题 30 分，多选 10 题 20 分。讨论 3 题 25 分，计算 3 题 15 分，绘图 1 题 10 分。简答按 9、8、8 分模拟分配，计算与绘图为自拟样题。</p>
                 <button type="button" class="btn btn-primary" data-start-exam="standard">开始标准模考</button>
               </div>
               <div class="card preset-card">
@@ -2423,7 +2446,7 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
             </div>
             <div class="sa-clue" style="margin-top:4px;">
               <strong>工作抽样 &amp; 单位换算高频速记：</strong>
-              <code>1 MOD = 0.129 s</code>（含宽放约 0.143 s，考试统一以 0.129 s 为准） ·
+              <code>1 MOD = 0.129 s</code>（含宽放约 0.143 s，以题设为准） ·
               <code>1 TMU = 0.00001 h = 0.036 s</code> ·
               正态分布面积：<code>±1σ ≈ 68.27%</code>、<code>±2σ ≈ 95.45%</code>（题 #60）、<code>±3σ ≈ 99.73%</code>（管理界限常取 ±3σ，题 #152）。
             </div>
@@ -2619,7 +2642,7 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
         <button type="button" id="btn-close-search" class="icon-btn" aria-label="关闭搜索">✕</button>
       </div>
       <div class="search-results" id="global-search-results">
-        <p class="text-muted" style="text-align:center;font-size:13px;padding:18px 0;">输入关键词，实时检索 189 道选择题、9 道简答题与核心知识节点</p>
+        <p class="text-muted" style="text-align:center;font-size:13px;padding:18px 0;">输入关键词，实时检索 189 道选择题、12 道简答题与核心知识节点</p>
       </div>
     </div>
   </div>
@@ -2638,7 +2661,7 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
           <input type="file" id="input-import-json" accept="application/json,.json" style="display:none;" />
         </label>
         <p class="text-muted" style="margin:0;font-size:12px;line-height:1.55;">
-          存档包含：选择题作答记录、错题本、已掌握列表、选择/简答收藏夹、9 道简答熟练度与个人笔记、模考成绩历史、考试日期。
+          存档包含：选择题作答记录、错题本、已掌握列表、选择/简答收藏夹、12 道简答熟练度与个人笔记、模考成绩历史、考试日期。
         </p>
       </div>
     </div>
@@ -4522,6 +4545,81 @@ const CONFUSION_ROWS = [
 ];
 
 (function () {
+const required=q=>q.source.includes('学习通');
+const topics=[
+ ['“5S”管理应如何推行？','你如何理解“5S”管理？你认为企业应该如何推行“5S”管理活动（或“5S”管理的推行步骤是什么）？',[
+ '理解内涵。{{整理}}区分必需与非必需品，{{整顿}}定点定量并标识，{{清扫}}去污并排查异常，{{清洁}}把前三项制度化，{{素养}}让遵守标准成为习惯。',
+ '组织准备。由负责人牵头，成立{{推进小组}}，划分责任区，调查现状，确定目标、日程与检查标准，培训全员。',
+ '样板先行。选一个工位，红牌清理闲置工具，按使用频率定位，设置轮廓标识，清扫时查漏油。记录{{找工具用时}}等指标，验证后推广。',
+ '持续保持。把照片标准和点检表放在现场，落实{{日常自查、定期审核、整改复查}}，公示成效并更新标准。'],[173,174,175],'含义 → 组织 → 试点 → 保持'],
+ ['工业工程的内涵','你认为工业工程是什么？如何理解工业工程的内涵？',[
+ '研究对象。工业工程面向由{{人员、物料、设备、能源和信息}}组成的集成系统，既可用于生产，也可用于服务。',
+ '核心任务。对系统进行{{设计、改善和实施}}，从系统整体考察人的活动与其他要素的配合。',
+ '方法依据。综合运用{{数学、自然科学和社会科学}}知识，结合工程分析与设计方法，规定、预测和评价系统运行结果。',
+ '目标与实例。兼顾质量、安全和人的负荷，{{降低成本、提高生产率}}。例如重排工位缩短搬运，再用单位时间合格产量评价整线效果。'],[104,105],'对象 → 任务 → 方法 → 目标'],
+ ['“5S”管理的正确认识与宣传','有人认为工作很忙，没有时间推行“5S”；有人认为“5S”活动看不到经济利益；有人认为公司已经做过“5S”了……对于以上一些人的认识误区，你认为应该怎样做好“5S”的宣传？',[
+ '回应“太忙”。跟班记录找料和走动时间，示范工具定置，把{{班前点检、班后归位}}嵌入日常工作，让员工看到节省的时间。',
+ '回应“没收益”。用同一口径对比改善前后的{{找料时间、占用面积、返工率}}。例如每次少找 30 秒，每班 40 次，一班就能节省 20 分钟。',
+ '回应“做过了”。清扫一次仍可能反弹。通过{{清洁与素养}}把做法写入标准，明确岗位责任，定期检查、复盘并改进。',
+ '宣传落地。由管理者带头，让员工在{{样板区}}演示，用班组会、前后照片和看板展示数据，征集建议并跟踪效果。'],[173,174,175],'逐条回应三种误区，再给出宣传办法']
+].map(([topic,prompt,answers,linkedMcqIds,clue],i)=>({
+ id:101+i,num:'讨论 '+(i+1),group:'学习通讨论',groupLabel:'学习通讨论',title:topic+'　'+prompt,noteTag:'参考作答',keywords:answers.map(a=>a.split('。')[0]),linkedMcqIds,clue,
+ blocks:answers.map(html=>({type:'p',html})),rubric:answers.map((a,j)=>({text:a.split('。')[0]+'及具体做法或要点',pts:[3,3,2,2][j]}))
+}));
+SHORT_ANSWERS.unshift(...topics);
+function exercise(id,title,solution,criteria){
+ return {id,title,group:'自拟练习',blocks:[{type:'p',html:solution}],rubric:criteria.map(([text,pts])=>({text,pts}))}
+}
+const calculations=[
+exercise(201,'秒表测时。连续 4 次观测为 48、50、52、50 秒，评比系数 110%，宽放按正常时间的 12% 计。求平均观测时间、正常时间和标准时间。','均值为 200 ÷ 4 = 50 秒。正常时间为 50 × 1.10 = 55 秒。标准时间为 55 × (1 + 0.12) = 61.6 秒。',[['算出均值',1],['正确评比',2],['按给定基数加宽放并写单位',2]]),
+exercise(202,'工作抽样。随机观察 500 次，设备运行 410 次，其余停机。估计开动率、停机率和 8 小时班次的运行分钟数。','开动率为 410 ÷ 500 = 82%，停机率为 18%。估计运行 480 × 0.82 = 393.6 分钟。',[['开动率',2],['停机率',1],['换算班次时间并估计运行分钟数',2]]),
+exercise(203,'流水线平衡。四个串联工位各 1 人，单件工时分别为 45、50、40、45 秒。以瓶颈工时为周期，求平衡率及稳态每小时理论产量。','周期为 50 秒。平衡率为 (45 + 50 + 40 + 45) ÷ (4 × 50) = 90%。稳态下每小时理论产量为 3600 ÷ 50 = 72 件。',[['瓶颈周期',1],['平衡率',2],['小时产量及单位',2]])
+];
+const symbols=['○','→','□','D','▽'],names=['加工','搬运','检查','等待','储存'];
+const before=[['车削外圆',4,0,0],['送检验台',2,24,1],['排队候检',5,0,3],['量外径',1,0,2],['送包装台',1,12,1],['装盒',2,0,0],['送成品库',2,18,1],['入库登记后受控保管',0,0,4]];
+const after=[before[0],before[3],['移至相邻包装台',1,4,1],before[5],before[6],before[7]];
+const solution='现状共 8 步，按加工、搬运、检查、等待、储存的顺序统计为 2、3、1、1、1 次，合计 17 分钟、54 米。将合格量具移至车床旁，由合资格人员即时检验，保留测量要求，取消送检和排队。将包装台移至 4 米外，搬运用时 1 分钟，其他保留步骤的耗时和入库路线不变。改善后共 6 步，分别为 2、2、1、0、1 次，合计 10 分钟、22 米。每件节省 7 分钟、32 米。';
+const drawing=exercise(204,'物料型流程程序图。跟踪一件轴套，从车削到受控入库，保管期不计时。逐行选符号连成现状图，统计各类次数、总时间和搬运距离。用 ECRS 提出两项改善，写出假设、改善后的流程和节约量。',solution,[['现状符号、顺序和连线正确',4],['次数、时间与距离正确',2],['指出浪费并提出可行改善，保留必要检验',2],['改善后流程与节约量自洽',2]]);
+const points=s=>s.rubric.reduce((sum,r)=>sum+r.pts,0);
+const standardTasks=()=>[...topics.map((s,i)=>({...s,rubric:s.rubric.map((r,j)=>({...r,pts:j===0&&i===0?3:2}))})),...calculations,drawing];
+function chart(rows,mode,marks=[]){
+ const fixed=mode==='key',readonly=fixed||mode==='report';
+ const picks=fixed?rows.map(r=>r[3]):marks;
+ const lines=rows.map((r,i)=>i&&picks[i]!=null&&picks[i-1]!=null?'<line x1="'+(10+20*picks[i-1])+'" y1="'+(i*50-25)+'" x2="'+(10+20*picks[i])+'" y2="'+(i*50+25)+'"/>':'').join('');
+ return `<div class="plate"><div class="row head"><span>工序 · 分钟 / 米</span>${names.map(n=>'<span>'+n+'</span>').join('')}</div><div class="track">
+ <svg viewBox="0 0 100 ${rows.length*50}" preserveAspectRatio="none" aria-hidden="true" stroke="currentColor" stroke-width="1.1">${lines}</svg>
+ ${rows.map(([label,t,d,k],i)=>`<div class="row"><span>${i+1}　${label}<small>${t} 分钟 · ${d} 米</small></span>${symbols.map((s,j)=>`<button type="button" aria-label="第${i+1}步 ${names[j]}" aria-pressed="${picks[i]===j}" data-mark="${mode}:${i}:${j}" ${readonly?'disabled':''}>${s}</button>`).join('')}</div>`).join('')}</div></div>`
+}
+const keyCharts=()=>'<h4>现状图</h4>'+chart(before,'key')+'<h4>改善图 · 示例</h4>'+chart(after,'key');
+let practice=[];
+function lab(){
+ $('view-lab').innerHTML=`<div class="card card-pad stack-md"><span class="badge badge-teal">绘图 · 1 题 / 10 分</span><h2>轴套从车削到入库</h2>
+ <p>${drawing.title}</p><div class="legend">○ 加工改变形态或完成装配　→ 搬运改变地点　□ 检查质量或数量　D 等待下一步　▽ 受控储存</div>
+ <p class="text-muted">点每行的符号，系统自动连线。纸上作答时还要写明对象、起止点、现行或改进方法及单位。</p>
+ <div id="sketch">${chart(before,'practice',practice)}</div>
+ <div id="feedback" role="status"></div>
+ <div class="hero-cta-row"><button class="btn btn-primary" id="checkflow">核对符号</button><button class="btn" id="clearflow">清空图线</button></div>
+ <textarea class="exam-sa-textarea" aria-label="改善分析" placeholder="统计次数、时间和距离。哪些搬运或等待可取消？哪些工位可合并、重排或简化？写出改善后的流程及节约量。"></textarea>
+ <details><summary>查看现状图、改善图和分析示例</summary><p>${solution}</p>${keyCharts()}<p>先问为什么要做、在哪里做、何时做、由谁做、怎么做，再考虑取消 E、合并 C、重排 R、简化 S。题设没有规定改善后的距离，其他合理方案也可。</p></details></div>
+ <div class="card card-pad stack-md"><h2>计算 · 3 题 / 15 分</h2><p>以下为自拟练习。考试复习请优先核对学习通作业。</p>
+ ${calculations.map((s,i)=>`<div><p>${i+1}. ${s.title}</p><details><summary>对照计算过程</summary>${s.blocks[0].html}</details></div>`).join('')}<button class="btn" data-goto-tab="atlas">打开知识图谱与计算器</button></div>`;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-mark]');
+ if(b&&!b.disabled){
+ const [mode,i,j]=b.dataset.mark.split(':');
+ const a=mode==='practice'?practice:activeExam.marks;
+ a[i]=Number(j);
+ b.closest('.plate').outerHTML=chart(before,mode,a);
+ if(mode==='practice')$('feedback').textContent='已标注 '+a.filter(Number.isInteger).length+' / 8 步';
+ }
+ if(e.target.id==='clearflow'){practice=[];$('sketch').innerHTML=chart(before,'practice');$('feedback').textContent='';}
+ if(e.target.id==='checkflow'){
+ const wrong=before.flatMap((r,i)=>practice[i]===r[3]?[]:[i+1]);
+ $('feedback').textContent=wrong.length?'答对 '+(8-wrong.length)+' / 8 步，请检查第 '+wrong.join('、')+' 步。':'8 步全部正确！接下来统计时间和距离，尝试缩短路线。';
+ }
+});
+
   const LEGACY_KEY = 'ie_quiz_offline_v1';
   const STORAGE_KEY = 'ie_review_hub_v2';
   const THEME_KEY = 'ie_quiz_offline_theme_v1';
@@ -4531,9 +4629,9 @@ const CONFUSION_ROWS = [
   const CATEGORIES = ['IE概论', '工作研究', '程序分析', '操作与动作分析', '作业测定与时间研究', '模特法与标准资料', '标准化与现场管理'];
   const TAB_TITLES = {
     dash: '复习总览',
-    sa: '简答背诵（9题精编）',
+sa:'学习通讨论与拓展',lab:'流程程序图与计算',
     quiz: '选择题刷题（189题精校）',
-    exam: '全真模拟考试',
+    exam: '期末模拟考试',
     atlas: '知识图谱与速查手册',
     review: '错题本与收藏夹',
     errata: '原卷勘误报告（31处）'
@@ -4552,7 +4650,7 @@ const CONFUSION_ROWS = [
   let state = {
     tab: 'dash',
     // Quiz
-    scope: 'all',
+    scope: 'all', tier:'core',
     quizCat: 'all',
     shuffle: false,
     optShuffle: false,
@@ -4570,7 +4668,7 @@ const CONFUSION_ROWS = [
     optOrderCache: {},
     // Short Answers
     saMode: 'read',
-    saFilter: 'all',
+saFilter:'学习通讨论',
     saRatings: {},   // id -> 'none' | 'fuzzy' | 'mastered'
     saFavIds: [],
     saNotes: {},     // id -> string
@@ -4815,7 +4913,7 @@ const CONFUSION_ROWS = [
       el.classList.toggle('active', el.dataset.tab === state.tab);
     });
 
-    ['dash', 'sa', 'quiz', 'exam', 'atlas', 'review', 'errata'].forEach((t) => {
+    ['dash', 'sa', 'quiz', 'exam', 'lab','atlas', 'review', 'errata'].forEach((t) => {
       $('view-' + t).classList.toggle('hidden', state.tab !== t);
     });
 
@@ -4831,6 +4929,7 @@ const CONFUSION_ROWS = [
   // ==================== VIEW 1: DASHBOARD ====================
   function renderDash() {
     const st = calcStats();
+$('focusprogress').textContent='必修已答 '+QUESTIONS.filter(q=>required(q)&&state.answers[q.id]).length+' / 86　·　讨论已熟记 '+topics.filter(s=>state.saRatings[s.id]==='mastered').length+' / 3　·　下方统计含拓展';
     const mcqPct = st.totalAnswered / QUESTIONS.length;
     const saPct = st.saMastered / SHORT_ANSWERS.length;
     $('hero-ring-quiz').setAttribute('stroke-dashoffset', String((257.6 * (1 - mcqPct)).toFixed(1)));
@@ -4893,11 +4992,11 @@ const CONFUSION_ROWS = [
     }
   }
 
-  // ==================== VIEW 2: SHORT ANSWERS & GANTT SIM ====================
+let blankIndex=0;
   function renderClozeHtml(rawHtml, mode, saId) {
-    let idx = 0;
+
     return rawHtml.replace(/\{\{([\s\S]+?)\}\}/g, (_, inner) => {
-      const k = `${saId}-${idx++}`;
+      const k = `${saId}-${blankIndex++}`;
       if (mode === 'cloze') {
         const rev = window.__clozeOpen && window.__clozeOpen.has(k);
         return `<span class="cloze-blank${rev ? ' revealed' : ''}" data-cloze-key="${k}" role="button" tabindex="0" title="点击显示或隐藏答案">${inner}</span>`;
@@ -5013,8 +5112,10 @@ const CONFUSION_ROWS = [
     if (!window.__clozeOpen) window.__clozeOpen = new Set();
 
     const st = calcStats();
-    $('sa-progress-text').textContent = `背诵进度：已熟记 ${st.saMastered} / ${SHORT_ANSWERS.length} · 模糊 ${st.saFuzzy} · 未学 ${st.saNone}`;
-    $('sa-progress-bar').style.width = `${Math.round((st.saMastered / SHORT_ANSWERS.length) * 100)}%`;
+const visibleSa=state.saFilter==='学习通讨论'?topics:state.saFilter==='extra'?SHORT_ANSWERS.slice(3):SHORT_ANSWERS;
+const learned=visibleSa.filter(s=>state.saRatings[s.id]==='mastered').length;
+$('sa-progress-text').textContent=(visibleSa===topics?'讨论':visibleSa.length===9?'拓展':'全部')+' · 已熟记 '+learned+' / '+visibleSa.length;
+$('sa-progress-bar').style.width=100*learned/visibleSa.length+'%';
 
     document.querySelectorAll('[data-sa-mode]').forEach((b) => {
       b.classList.toggle('active', b.dataset.saMode === state.saMode);
@@ -5029,7 +5130,7 @@ const CONFUSION_ROWS = [
 
     const filtered = SHORT_ANSWERS.filter((sa) => {
       const f = state.saFilter;
-      if (f === 'all') return true;
+      if (f === 'all') return true;if(f==='extra')return sa.id<100;
       if (f === 'todo') return (state.saRatings[sa.id] || 'none') !== 'mastered';
       if (f === 'mastered') return (state.saRatings[sa.id] || 'none') === 'mastered';
       if (f === 'fav') return state.saFavIds.includes(sa.id);
@@ -5042,7 +5143,7 @@ const CONFUSION_ROWS = [
     }
 
     $('sa-list').innerHTML = filtered.map((sa) => {
-      const rating = state.saRatings[sa.id] || 'none';
+blankIndex=0;      const rating = state.saRatings[sa.id] || 'none';
       const isFav = state.saFavIds.includes(sa.id);
       const isTestHidden = state.saMode === 'test' && !state.saRevealedTest[sa.id];
       const cardCls = rating === 'mastered' ? 'sa-card mastered' : rating === 'fuzzy' ? 'sa-card fuzzy' : 'sa-card';
@@ -5050,7 +5151,7 @@ const CONFUSION_ROWS = [
       let bodyHtml = '';
       if (isTestHidden) {
         bodyHtml = `<div class="sa-selftest-cover">
-          <p>请先在心中口述或草稿纸上列出本题要点（提示：共 ${sa.rubric.length} 个采分点，共 10 分）</p>
+          <p>请先在心中口述或草稿纸上列出本题要点（提示：共 ${sa.rubric.length} 个采分点，练习自评按 10 分）</p>
           <button type="button" class="btn btn-teal btn-sa-reveal-test" data-sa-id="${sa.id}">显示参考答案核对</button>
         </div>`;
       } else {
@@ -5136,8 +5237,8 @@ const CONFUSION_ROWS = [
   function buildSaExportText() {
     const strip = (h) => h.replace(/\{\{|\}\}/g, '').replace(/<[^>]+>/g, '');
     const lines = [
-      '《基础工业工程》9 道简答题背诵汇总',
-      '备注：按截图顺序整理，第1/4/7题按主题展开，第2/3/5/6题后半句推测补全，第8/9题按可辨内容转述。',
+      '《基础工业工程》12 道简答题背诵汇总',
+'学习通讨论 3 题与原资料拓展 9 题，均为参考答案。',
       '='.repeat(48), ''
     ];
     SHORT_ANSWERS.forEach((sa) => {
@@ -5160,13 +5261,13 @@ const CONFUSION_ROWS = [
 
   // ==================== VIEW 3: MCQ QUIZ ENGINE ====================
   function getScopeIds(scope, cat) {
-    let list = QUESTIONS;
+let list=QUESTIONS.filter(q=>state.tier==='both'||required(q)===(state.tier==='core'));
     if (cat && cat !== 'all') list = list.filter((q) => q.category === cat);
     if (scope === 'single') list = list.filter((q) => q.type === 'single');
     else if (scope === 'multi') list = list.filter((q) => q.type === 'multi');
     else if (scope === 'unanswered') list = list.filter((q) => !state.answers[q.id]);
-    else if (scope === 'orig') list = list.filter((q) => q.id <= 103);
-    else if (scope === 'xuexitong') list = list.filter((q) => q.id >= 104);
+
+
     else if (scope === 'errata') list = list.filter((q) => q.errata !== null);
     else if (scope === 'fav') list = list.filter((q) => state.favoriteIds.includes(q.id));
     else if (scope === 'wrong') list = list.filter((q) => state.wrongIds.includes(q.id));
@@ -5250,10 +5351,14 @@ const CONFUSION_ROWS = [
   }
 
   function renderQuiz() {
-    const unansCnt = QUESTIONS.length - Object.keys(state.answers).filter((id) => Q_MAP.has(Number(id))).length;
-    $('chip-unans-scope').textContent = `未做题 (${unansCnt})`;
-    $('chip-fav-scope').textContent = `我的收藏 (${state.favoriteIds.length})`;
-    $('chip-wrong-scope').textContent = `重刷错题 (${state.wrongIds.length})`;
+document.querySelectorAll('[data-tier]').forEach(b=>b.classList.toggle('active',b.dataset.tier===state.tier));
+$('tier-note').textContent=({core:'必修仅收录有学习通章测试标记的题。部分答案有勘误，请对照原判。',extra:'选修来自旧资料，包含来源未核实的题目。',both:'必修与选修合并练习。'})[state.tier];
+const count=k=>getScopeIds(k,state.quizCat).length;
+document.querySelectorAll('.scope-chip').forEach(b=>b.textContent=b.textContent.split(' (')[0]+' ('+count(b.dataset.scope)+')');
+[...$('quiz-cat-select').options].forEach(o=>o.textContent=o.textContent.replace(/ *[(（]\d+[,）)]$/,'')+' ('+getScopeIds('all',o.value).length+')');
+
+
+
     document.querySelectorAll('.scope-chip').forEach((c) => c.classList.toggle('active', c.dataset.scope === state.scope));
     $('quiz-cat-select').value = state.quizCat;
     $('order-label').textContent = state.shuffle ? '随机' : '顺序';
@@ -5297,7 +5402,7 @@ const CONFUSION_ROWS = [
     $('quiz-stats').textContent = `本组已答 ${done} · 对 ${cor} · 错 ${wrg} · 正确率 ${acc}`;
     $('quiz-progress-bar').style.width = pct + '%';
 
-    $('q-type-badge').textContent = q.type === 'single' ? '单选题' : '多选题';
+    $('q-type-badge').textContent = (required(q)?'必修 · ':'选修 · ')+(q.type==='single'?'单选题':'多选题');
     $('q-type-badge').className = q.type === 'single' ? 'badge badge-primary' : 'badge badge-multi';
     $('q-cat-badge').textContent = q.category;
     $('q-errata-badge').classList.toggle('hidden', !q.errata);
@@ -5413,7 +5518,7 @@ const CONFUSION_ROWS = [
   function jumpToMcq(id) {
     state.tab = 'quiz';
     if (!state.orderIds.includes(id)) {
-      state.scope = 'all';
+state.tier='both';      state.scope = 'all';
       state.quizCat = 'all';
       rebuildOrder(id);
     } else {
@@ -5449,10 +5554,10 @@ const CONFUSION_ROWS = [
     const allMulti = QUESTIONS.filter((q) => q.type === 'multi');
 
     if (preset === 'standard') {
-      title = '标准期末综合卷';
-      singles = shuffleArr(allSingle).slice(0, 30);
-      multis = shuffleArr(allMulti).slice(0, 10);
-      sas = shuffleArr(SHORT_ANSWERS).slice(0, 2);
+      title = '标准期末综合卷';singlePts=1;
+      singles = shuffleArr(allSingle.filter(required)).slice(0, 30);
+      multis = shuffleArr(allMulti.filter(required)).slice(0, 10);
+sas=standardTasks();
       duration = 60 * 60;
     } else if (preset === 'quick') {
       title = '考前快速冲刺卷';
@@ -5480,10 +5585,10 @@ const CONFUSION_ROWS = [
       duration = 0; // untimed
     }
 
-    const total = Math.round((singles.length * singlePts + multis.length * multiPts + sas.length * saPts) * 10) / 10;
+    const total = Math.round((singles.length * singlePts + multis.length * multiPts + sas.reduce((n,s)=>n+points(s),0)) * 10) / 10;
     activeExam = {
       preset, title, singlePts, multiPts, saPts, total,
-      singles, multis, sas,
+      singles, multis, sas,marks:[],
       mcqAnswers: {},
       saAnswers: {},
       flags: {},
@@ -5537,7 +5642,7 @@ const CONFUSION_ROWS = [
         if (activeExam.rubricChecks[`${sa.id}-${idx}`]) saScore += r.pts;
       });
     });
-    const saTotal = activeExam.sas.length * activeExam.saPts;
+const saTotal=activeExam.total-mcqTotal;
     mcqScore = Math.round(mcqScore * 10) / 10;
     saScore = Math.round(saScore * 10) / 10;
     return { mcqScore, mcqTotal, saScore, saTotal, score: Math.round((mcqScore + saScore) * 10) / 10, total: activeExam.total, wrongMcqs };
@@ -5638,7 +5743,7 @@ const CONFUSION_ROWS = [
           <div class="meta-row" style="margin-bottom:8px;">
             <div class="badges">
               <span class="badge ${q.type === 'single' ? 'badge-primary' : 'badge-multi'}">${q.type === 'single' ? '单选' : '多选'} · ${pts}分</span>
-              <span class="badge badge-cat">${esc(q.category)}</span>
+              <span class="badge badge-cat">${(required(q)?'必修 · ':'选修 · ')+esc(q.category)}</span>
             </div>
             <button type="button" class="btn btn-sm btn-exam-flag" data-ex-flag="${q.id}">${flg ? '🚩 已标记存疑' : '标记存疑'}</button>
           </div>
@@ -5656,7 +5761,7 @@ const CONFUSION_ROWS = [
 
       activeEl.innerHTML = `
         <div class="exam-sticky-bar">
-          <div>
+          <div>${activeExam.preset==='standard'?'<button class="btn btn-sm" data-jump="101">简答</button> <button class="btn btn-sm" data-jump="201">计算</button> <button class="btn btn-sm" data-jump="204">绘图</button>':''}
             <strong>${esc(activeExam.title)}</strong>
             <span class="text-muted tabular" style="font-size:12px;margin-left:8px;">选择已答 ${doneMcq}/${totalMcq}${flaggedCnt ? ` · 存疑 ${flaggedCnt}` : ''}</span>
           </div>
@@ -5674,10 +5779,10 @@ const CONFUSION_ROWS = [
         ${activeExam.multis.length ? `<h3 class="section-title" style="margin-top:8px;">二、多项选择题（共 ${activeExam.multis.length} 题，每题 ${activeExam.multiPts} 分）</h3>` +
           activeExam.multis.map((q, i) => renderMcqBlock(q, i, activeExam.multiPts)).join('') : ''}
 
-        ${activeExam.sas.length ? `<h3 class="section-title" style="margin-top:8px;">三、简答题（共 ${activeExam.sas.length} 题，每题 ${activeExam.saPts} 分，交卷后按采分点自评）</h3>` +
-          activeExam.sas.map((sa, i) => `<div class="exam-q-block">
-            <div class="badges" style="margin-bottom:6px;"><span class="badge badge-teal">简答 · ${activeExam.saPts}分</span><span class="badge badge-cat">${esc(sa.group)}</span></div>
-            <div style="font-weight:700;font-size:15.5px;">${i + 1}. ${esc(sa.title)}</div>
+${activeExam.sas.length ? '<h3 class="section-title">三、简答题（'+(activeExam.preset==='standard'?'3 题共 25 分':activeExam.sas.length+' 题，每题 10 分')+'，交卷后自评）</h3>' +
+activeExam.sas.map((sa,i)=>`${sa.id===201?'<h3 class="section-title">四、计算题（3 题共 15 分）</h3>':sa.id===204?'<h3 class="section-title">五、绘图题（1 题 10 分）</h3>':''}<div class="exam-q-block" id="subject-${sa.id}" style="scroll-margin-top:155px">`+`
+            <div class="badges" style="margin-bottom:6px;"><span class="badge badge-teal">${sa.id===204?'绘图':sa.id>=201?'计算':'简答'} · ${points(sa)}分</span><span class="badge badge-cat">${esc(sa.group)}</span></div>
+            <div style="font-weight:700;font-size:15.5px;">${sa.id===204?1:sa.id>=201?sa.id-200:i+1}. ${esc(sa.title)}</div>${sa.id===204?chart(before,'exam',activeExam.marks):''}
             <textarea class="exam-sa-textarea" data-ex-sa="${sa.id}" placeholder="在此写下你的答题要点（也可直接纸上作答，交卷后对照参考答案勾采分点）…">${esc(activeExam.saAnswers[sa.id] || '')}</textarea>
           </div>`).join('') : ''}
 
@@ -5699,7 +5804,7 @@ const CONFUSION_ROWS = [
         <div class="section-title-row">
           <div>
             <h2 style="margin:0;font-size:19px;font-weight:800;">${esc(activeExam.title)} · 成绩报告</h2>
-            <p class="text-muted" style="margin:4px 0 0;font-size:12.5px;">${activeExam.sas.length ? '下方勾选简答题命中的采分点，总分与历史记录将实时更新。' : '选择题已完成自动批改。'}</p>
+            <p class="text-muted" style="margin:4px 0 0;font-size:12.5px;">${activeExam.sas.length ? '下方勾选主观题命中的采分点，总分与历史记录将实时更新。' : '选择题已完成自动批改。'}</p>
           </div>
           <div style="text-align:right;">
             <div class="tabular ${pct >= 80 ? 'text-ok' : pct >= 60 ? 'text-warn' : 'text-err'}" style="font-size:32px;font-weight:900;line-height:1;" id="exam-res-total">${res.score} / ${res.total}</div>
@@ -5708,7 +5813,7 @@ const CONFUSION_ROWS = [
         </div>
         <div class="stats-grid">
           <div class="card card-pad-sm" style="background:var(--surface);box-shadow:none;"><div class="stat-label">选择题自动批改</div><div class="stat-num tabular">${res.mcqScore} / ${res.mcqTotal}</div></div>
-          <div class="card card-pad-sm" style="background:var(--surface);box-shadow:none;"><div class="stat-label">简答题自评得分</div><div class="stat-num tabular text-teal" id="exam-res-sa">${res.saScore} / ${res.saTotal}</div></div>
+          <div class="card card-pad-sm" style="background:var(--surface);box-shadow:none;"><div class="stat-label">主观题自评得分</div><div class="stat-num tabular text-teal" id="exam-res-sa">${res.saScore} / ${res.saTotal}</div></div>
           <div class="card card-pad-sm" style="background:var(--surface);box-shadow:none;"><div class="stat-label">选择错题数</div><div class="stat-num tabular text-err">${res.wrongMcqs.length} 题</div></div>
           <div class="card card-pad-sm" style="background:var(--surface);box-shadow:none;"><div class="stat-label">操作</div>
             <div style="display:flex;flex-direction:column;gap:5px;margin-top:4px;">
@@ -5716,22 +5821,22 @@ const CONFUSION_ROWS = [
               <button type="button" class="btn btn-sm btn-surface" id="btn-exam-new">返回组卷中心</button>
             </div>
           </div>
-        </div>
+        </div>${activeExam.preset==='standard'?'<div class="legend">'+['简答','计算','绘图'].map((name,i)=>{const group=[activeExam.sas.slice(0,3),activeExam.sas.slice(3,6),activeExam.sas.slice(6)][i];return name+' '+group.reduce((v,s)=>v+s.rubric.reduce((n,r,j)=>n+(activeExam.rubricChecks[s.id+'-'+j]?r.pts:0),0),0)+' / '+[25,15,10][i]}).join('　·　')+'</div>':''}
       </div>
 
-      ${activeExam.sas.length ? `<div class="card card-pad stack-md"><h3 class="section-title">简答题对照与采分点自评</h3>` +
+      ${activeExam.sas.length ? `<div class="card card-pad stack-md"><h3 class="section-title">主观题对照与采分点自评</h3>` +
         activeExam.sas.map((sa, idx) => {
           const saPtsGot = sa.rubric.reduce((acc, r, ri) => acc + (activeExam.rubricChecks[`${sa.id}-${ri}`] ? r.pts : 0), 0);
           return `<div style="border-top:${idx ? '1px solid var(--border-soft)' : 'none'};padding-top:${idx ? '14px' : '0'};" class="stack-sm">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-              <strong>简答 ${idx + 1}：${esc(sa.title)}</strong>
-              <span class="badge badge-teal tabular">已评 ${saPtsGot} / ${activeExam.saPts} 分</span>
+              <strong>${sa.id===204?'绘图':sa.id>=201?'计算 '+(sa.id-200):'简答 '+(idx+1)}：${esc(sa.title)}</strong>
+              <span class="badge badge-teal tabular">已评 ${saPtsGot} / ${points(sa)} 分</span>
             </div>
             <div class="diff-grid">
               <div class="diff-cell" style="background:var(--surface);">
                 <div class="text-muted fw-700" style="margin-bottom:4px;">你的作答</div>
                 <div style="white-space:pre-wrap;">${esc(activeExam.saAnswers[sa.id] || '（未填写文字，可口述核对）')}</div>
-              </div>
+              </div>${sa.id===204?chart(before,'report',activeExam.marks):''}
               <div class="diff-cell after">
                 <div class="text-ok fw-700" style="margin-bottom:4px;">参考答案要点</div>
                 <div>${sa.blocks.map((b) => {
@@ -5743,7 +5848,7 @@ const CONFUSION_ROWS = [
                   return '';
                 }).join('')}</div>
               </div>
-            </div>
+            </div>${sa.id===204?keyCharts():''}
             <div class="stack-xs">
               <div class="text-muted" style="font-size:12px;font-weight:700;">勾选你答中的采分点：</div>
               ${sa.rubric.map((r, ri) => {
@@ -6019,7 +6124,7 @@ const CONFUSION_ROWS = [
     const q = (query || '').trim();
     const out = $('global-search-results');
     if (!q) {
-      out.innerHTML = `<p class="text-muted" style="text-align:center;font-size:13px;padding:18px 0;">输入关键词，实时检索 189 道选择题、9 道简答题与核心知识节点</p>`;
+      out.innerHTML = `<p class="text-muted" style="text-align:center;font-size:13px;padding:18px 0;">输入关键词，实时检索 189 道选择题、12 道简答题与核心知识节点</p>`;
       return;
     }
     const low = q.toLowerCase();
@@ -6106,6 +6211,13 @@ const CONFUSION_ROWS = [
 
   // Global delegated clicks
   document.addEventListener('click', (e) => {
+const tier=e.target.closest('[data-tier]');
+if(tier){state.tier=tier.dataset.tier;state.scope='all';state.quizCat='all';rebuildOrder();renderQuiz();return;}
+const focus=e.target.closest('[data-focus]')?.dataset.focus;
+if(focus==='topics')state.saFilter='学习通讨论';
+if(['single','multi'].includes(focus)){state.tier='core';state.scope=focus;state.quizCat='all';rebuildOrder();}
+if(focus==='calc')setTimeout(()=>$('view-lab').lastElementChild.scrollIntoView({block:'start'}),300);
+
     const tabBtn = e.target.closest('[data-tab]');
     if (tabBtn && (tabBtn.classList.contains('nav-item') || tabBtn.classList.contains('m-nav-tab'))) {
       switchTab(tabBtn.dataset.tab);
@@ -6116,7 +6228,7 @@ const CONFUSION_ROWS = [
 
     const drill = e.target.closest('[data-drill-cat]');
     if (drill) {
-      state.scope = 'all';
+state.tier='both';      state.scope = 'all';
       state.quizCat = drill.dataset.drillCat;
       state.tab = 'quiz';
       rebuildOrder();
@@ -6178,7 +6290,7 @@ const CONFUSION_ROWS = [
     renderShortAnswers();
   });
   $('btn-sa-hide-all').addEventListener('click', () => { window.__clozeOpen.clear(); renderShortAnswers(); });
-  $('btn-sa-export').addEventListener('click', () => downloadTextFile('基础工业工程_9道简答题背诵版.txt', buildSaExportText()));
+  $('btn-sa-export').addEventListener('click', () => downloadTextFile('基础工业工程_12道简答题背诵版.txt', buildSaExportText()));
   $('btn-sa-print').addEventListener('click', () => { state.saMode = 'read'; renderShortAnswers(); setTimeout(() => window.print(), 120); });
   $('btn-atlas-print').addEventListener('click', () => setTimeout(() => window.print(), 80));
 
@@ -6347,7 +6459,7 @@ const CONFUSION_ROWS = [
   });
 
   // Exam Events
-  $('view-exam').addEventListener('click', (e) => {
+  $('view-exam').addEventListener('click', (e) => {const jump=e.target.closest('[data-jump]');if(jump){$('subject-'+jump.dataset.jump).scrollIntoView();return;}
     const stBtn = e.target.closest('[data-start-exam]');
     if (stBtn) { startExam(stBtn.dataset.startExam); return; }
     if (e.target.closest('#btn-clear-exam-hist')) {
@@ -6426,11 +6538,11 @@ const CONFUSION_ROWS = [
   });
   $('btn-retry-wrong').addEventListener('click', () => {
     if (!state.wrongIds.length) return;
-    state.scope = 'wrong'; state.quizCat = 'all'; state.retryAnswers = {}; rebuildOrder(); switchTab('quiz');
+state.tier='both';    state.scope = 'wrong'; state.quizCat = 'all'; state.retryAnswers = {}; rebuildOrder(); switchTab('quiz');
   });
   $('btn-practice-fav').addEventListener('click', () => {
     if (!state.favoriteIds.length) return;
-    state.scope = 'fav'; state.quizCat = 'all'; state.favAnswers = {}; rebuildOrder(); switchTab('quiz');
+state.tier='both';    state.scope = 'fav'; state.quizCat = 'all'; state.favAnswers = {}; rebuildOrder(); switchTab('quiz');
   });
   $('btn-copy-wrong').addEventListener('click', () => copyText(buildMcqExport(state.wrongIds, '《基础工业工程》错题汇总'), 'copy-fallback-box', 'copy-fallback-text', '错题汇总已复制'));
   $('btn-download-wrong').addEventListener('click', () => downloadTextFile('基础工业工程_错题汇总.txt', buildMcqExport(state.wrongIds, '《基础工业工程》错题汇总')));
@@ -6608,7 +6720,7 @@ const CONFUSION_ROWS = [
     }
   });
 
-  // Init
+lab();
   initTheme();
   safeLoad();
   rebuildOrder();
