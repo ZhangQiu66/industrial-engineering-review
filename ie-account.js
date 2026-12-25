@@ -19,7 +19,7 @@
     siteSubtitle: '基础工业工程 · 期末复习站',
     legacyStorageKey: 'ie_review_hub_v2',
     legacyCompat: false,
-    allowGuestMode: true,
+    allowGuestMode: false,
     autoMountUI: true,
     buttonSelector: '#account',
     getStats: function (data) {
