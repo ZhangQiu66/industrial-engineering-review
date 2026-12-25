@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>基础工业工程 · 全能考前复习网站（离线独立版）</title>
 <meta name="description" content="基础工业工程期末复习，学习通章测试与讨论、流程程序图练习、计算和五题型模拟卷。">
+  <link rel="stylesheet" href="./auth-ui.css">
+  <script src="./account-sdk.js"></script>
+  <script src="./ie-account.js"></script>
   <style>
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -1942,6 +1945,7 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
           </div>
 
           <div class="topbar-right">
+            <button type="button" class="btn btn-sm btn-surface" id="account">登录云端</button>
             <button type="button" class="search-trigger" id="btn-open-search" aria-label="全局搜索知识点与题目">
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
               <span class="search-trigger-label">搜索题目 / 简答 / 概念…</span>
@@ -4755,43 +4759,23 @@ saFilter:'学习通讨论',
   let ganttTimerHandle = null;
 
   // ==================== STORAGE & MIGRATION ====================
-  function safeLoad() {
-    try {
-      const rawV2 = localStorage.getItem(STORAGE_KEY);
-      if (rawV2) {
-        const p = JSON.parse(rawV2);
-        if (p && typeof p === 'object') {
-          if (p.answers && typeof p.answers === 'object') state.answers = p.answers;
-          if (Array.isArray(p.wrongIds)) state.wrongIds = p.wrongIds.filter((id) => Q_MAP.has(id));
-          if (p.wrongSelections && typeof p.wrongSelections === 'object') state.wrongSelections = p.wrongSelections;
-          if (Array.isArray(p.masteredIds)) state.masteredIds = p.masteredIds.filter((id) => Q_MAP.has(id));
-          if (Array.isArray(p.favoriteIds)) state.favoriteIds = p.favoriteIds.filter((id) => Q_MAP.has(id)).sort((a, b) => a - b);
-          if (p.saRatings && typeof p.saRatings === 'object') state.saRatings = p.saRatings;
-          if (Array.isArray(p.saFavIds)) state.saFavIds = p.saFavIds.filter((id) => SA_MAP.has(id)).sort((a, b) => a - b);
-          if (p.saNotes && typeof p.saNotes === 'object') state.saNotes = p.saNotes;
-          if (Array.isArray(p.examHistory)) state.examHistory = p.examHistory;
-          if (typeof p.examDate === 'string') state.examDate = p.examDate;
-          return;
-        }
-      }
-      // Seamless migration from legacy quiz app
-      const rawOld = localStorage.getItem(LEGACY_KEY);
-      if (rawOld) {
-        const old = JSON.parse(rawOld);
-        if (old && typeof old === 'object') {
-          if (old.answers && typeof old.answers === 'object') state.answers = old.answers;
-          if (Array.isArray(old.wrongIds)) state.wrongIds = old.wrongIds.filter((id) => Q_MAP.has(id));
-          if (old.wrongSelections && typeof old.wrongSelections === 'object') state.wrongSelections = old.wrongSelections;
-          if (Array.isArray(old.masteredIds)) state.masteredIds = old.masteredIds.filter((id) => Q_MAP.has(id));
-          if (Array.isArray(old.favoriteIds)) state.favoriteIds = old.favoriteIds.filter((id) => Q_MAP.has(id)).sort((a, b) => a - b);
-          safeSave();
-        }
-      }
-    } catch (e) {}
+  function applySavedPayload(p) {
+    if (!p || typeof p !== 'object') return false;
+    state.answers = (p.answers && typeof p.answers === 'object') ? p.answers : {};
+    state.wrongIds = Array.isArray(p.wrongIds) ? p.wrongIds.filter((id) => Q_MAP.has(id)) : [];
+    state.wrongSelections = (p.wrongSelections && typeof p.wrongSelections === 'object') ? p.wrongSelections : {};
+    state.masteredIds = Array.isArray(p.masteredIds) ? p.masteredIds.filter((id) => Q_MAP.has(id)) : [];
+    state.favoriteIds = Array.isArray(p.favoriteIds) ? p.favoriteIds.filter((id) => Q_MAP.has(id)).sort((a, b) => a - b) : [];
+    state.saRatings = (p.saRatings && typeof p.saRatings === 'object') ? p.saRatings : {};
+    state.saFavIds = Array.isArray(p.saFavIds) ? p.saFavIds.filter((id) => SA_MAP.has(id)).sort((a, b) => a - b) : [];
+    state.saNotes = (p.saNotes && typeof p.saNotes === 'object') ? p.saNotes : {};
+    state.examHistory = Array.isArray(p.examHistory) ? p.examHistory : [];
+    state.examDate = typeof p.examDate === 'string' ? p.examDate : '';
+    return true;
   }
 
-  function safeSave() {
-    const payload = {
+  function buildPayload() {
+    return {
       answers: state.answers,
       wrongIds: state.wrongIds,
       wrongSelections: state.wrongSelections,
@@ -4803,6 +4787,9 @@ saFilter:'学习通讨论',
       examHistory: state.examHistory,
       examDate: state.examDate
     };
+  }
+
+  function writeLocalPayload(payload) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (e) {}
     // Keep legacy key synced for backwards safety
     try {
@@ -4814,6 +4801,35 @@ saFilter:'学习通讨论',
         favoriteIds: state.favoriteIds
       }));
     } catch (e) {}
+  }
+
+  function safeLoad() {
+    try {
+      const rawV2 = localStorage.getItem(STORAGE_KEY);
+      if (rawV2) {
+        const p = JSON.parse(rawV2);
+        if (applySavedPayload(p)) return;
+      }
+      // Seamless migration from legacy quiz app
+      const rawOld = localStorage.getItem(LEGACY_KEY);
+      if (rawOld) {
+        const old = JSON.parse(rawOld);
+        if (old && typeof old === 'object') {
+          if (old.answers && typeof old.answers === 'object') state.answers = old.answers;
+          if (Array.isArray(old.wrongIds)) state.wrongIds = old.wrongIds.filter((id) => Q_MAP.has(id));
+          if (old.wrongSelections && typeof old.wrongSelections === 'object') state.wrongSelections = old.wrongSelections;
+          if (Array.isArray(old.masteredIds)) state.masteredIds = old.masteredIds.filter((id) => Q_MAP.has(id));
+          if (Array.isArray(old.favoriteIds)) state.favoriteIds = old.favoriteIds.filter((id) => Q_MAP.has(id)).sort((a, b) => a - b);
+          writeLocalPayload(buildPayload());
+        }
+      }
+    } catch (e) {}
+  }
+
+  function safeSave() {
+    const payload = buildPayload();
+    writeLocalPayload(payload);
+    if (window.IE_AUTH_KIT) window.IE_AUTH_KIT.save(payload);
   }
 
   // ==================== THEME ====================
@@ -6811,6 +6827,19 @@ lab();
   safeLoad();
   rebuildOrder();
   renderAll();
+  if (window.IE_AUTH_KIT) {
+    window.IE_AUTH_KIT.start((cloudData, meta) => {
+      if (meta && meta.guest) return;
+      if (cloudData) {
+        applySavedPayload(cloudData);
+        writeLocalPayload(buildPayload());
+      } else {
+        applySavedPayload({});
+      }
+      rebuildOrder();
+      renderAll();
+    });
+  }
 })();
 
   </script>
