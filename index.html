@@ -6824,12 +6824,8 @@ state.tier='both';    state.scope = 'fav'; state.quizCat = 'all'; state.favAnswe
 
 lab();
   initTheme();
-  safeLoad();
-  rebuildOrder();
-  renderAll();
   if (window.IE_AUTH_KIT) {
-    window.IE_AUTH_KIT.start((cloudData, meta) => {
-      if (meta && meta.guest) return;
+    window.IE_AUTH_KIT.start((cloudData) => {
       if (cloudData) {
         applySavedPayload(cloudData);
         writeLocalPayload(buildPayload());
@@ -6839,6 +6835,10 @@ lab();
       rebuildOrder();
       renderAll();
     });
+  } else {
+    safeLoad();
+    rebuildOrder();
+    renderAll();
   }
 })();
 
