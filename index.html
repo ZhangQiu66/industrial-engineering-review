@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>基础工业工程 · 全能考前复习网站（离线独立版）</title>
+  <title>基础工业工程 · 复习工坊</title>
 <meta name="description" content="基础工业工程期末复习，学习通章测试与讨论、流程程序图练习、计算和五题型模拟卷。">
   <style>
 *, *::before, *::after { box-sizing: border-box; }
@@ -1859,8 +1859,9 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
 #view-lab h2,#view-lab p{margin:0}
 @media(max-width:650px){.weights{gap:4px}.weights button{padding:9px 1px;text-align:center}.weights strong{font-size:16px}.weights span{font-size:11px}.plate,.plate .head,.plate small{font-size:11px}.plate .row>span:first-child{padding-left:3px}.plate button{height:32px;max-width:32px}#view-lab .card{padding:12px}}
 </style>
+<link rel="stylesheet" href="./auth-ui.css?v=261227b"><link rel="stylesheet" href="./study/common.css?v=261227b">
 </head>
-<body>
+<body data-course="industrial_engineering" data-root="../"><script src="./account-sdk.js?v=261227b"></script>
   <div class="app-shell">
     <!-- ==================== DESKTOP SIDEBAR ==================== -->
     <aside class="sidebar" aria-label="主导航侧栏">
@@ -1868,7 +1869,7 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
         <div class="sb-logo">IE</div>
         <div class="sb-brand-text">
           <h1>基础工业工程</h1>
-          <p>全能复习工作台 · 离线版</p>
+          <p>期末复习站</p>
         </div>
       </div>
 
@@ -1888,7 +1889,7 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
           <span class="nav-label">选择刷题</span>
           <span class="nav-badge primary tabular" id="sb-quiz-badge">0/189</span>
         </button>
-<button type="button" class="nav-item" data-tab="lab"><span class="nav-label">绘图与计算</span><span class="nav-badge teal">25 分</span></button>        <button type="button" class="nav-item" data-tab="exam">
+<button type="button" class="nav-item" data-tab="lab"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M4 20h16M6 17V9h4v8M14 17V3h4v14"/></svg><span class="nav-label">绘图与计算</span><span class="nav-badge teal">25 分</span></button>        <button type="button" class="nav-item" data-tab="exam">
           <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           <span class="nav-label">模拟考试</span>
           <span class="nav-badge primary" id="sb-exam-badge">100分</span>
@@ -1941,7 +1942,7 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
             <h2 class="page-title-desktop" id="desktop-page-title">复习总览</h2>
           </div>
 
-          <div class="topbar-right">
+          <div class="topbar-right"><button type="button" id="account">账号</button>
             <button type="button" class="search-trigger" id="btn-open-search" aria-label="全局搜索知识点与题目">
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
               <span class="search-trigger-label">搜索题目 / 简答 / 概念…</span>
@@ -2006,7 +2007,7 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
                 <p class="tabular" id="hero-ring-desc">
                   外环（蓝）选择进度：0 / 189<br />
                   内环（青）简答熟记：0 / 12<br />
-                  数据自动保存于本机浏览器
+                  当前账号的进度自动同步
                 </p>
               </div>
             </div>
@@ -4755,11 +4756,9 @@ saFilter:'学习通讨论',
   let ganttTimerHandle = null;
 
   // ==================== STORAGE & MIGRATION ====================
-  function safeLoad() {
+  function safeLoad(p) {
     try {
-      const rawV2 = localStorage.getItem(STORAGE_KEY);
-      if (rawV2) {
-        const p = JSON.parse(rawV2);
+      if (p) {
         if (p && typeof p === 'object') {
           if (p.answers && typeof p.answers === 'object') state.answers = p.answers;
           if (Array.isArray(p.wrongIds)) state.wrongIds = p.wrongIds.filter((id) => Q_MAP.has(id));
@@ -4772,19 +4771,6 @@ saFilter:'学习通讨论',
           if (Array.isArray(p.examHistory)) state.examHistory = p.examHistory;
           if (typeof p.examDate === 'string') state.examDate = p.examDate;
           return;
-        }
-      }
-      // Seamless migration from legacy quiz app
-      const rawOld = localStorage.getItem(LEGACY_KEY);
-      if (rawOld) {
-        const old = JSON.parse(rawOld);
-        if (old && typeof old === 'object') {
-          if (old.answers && typeof old.answers === 'object') state.answers = old.answers;
-          if (Array.isArray(old.wrongIds)) state.wrongIds = old.wrongIds.filter((id) => Q_MAP.has(id));
-          if (old.wrongSelections && typeof old.wrongSelections === 'object') state.wrongSelections = old.wrongSelections;
-          if (Array.isArray(old.masteredIds)) state.masteredIds = old.masteredIds.filter((id) => Q_MAP.has(id));
-          if (Array.isArray(old.favoriteIds)) state.favoriteIds = old.favoriteIds.filter((id) => Q_MAP.has(id)).sort((a, b) => a - b);
-          safeSave();
         }
       }
     } catch (e) {}
@@ -4803,17 +4789,7 @@ saFilter:'学习通讨论',
       examHistory: state.examHistory,
       examDate: state.examDate
     };
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (e) {}
-    // Keep legacy key synced for backwards safety
-    try {
-      localStorage.setItem(LEGACY_KEY, JSON.stringify({
-        answers: state.answers,
-        wrongIds: state.wrongIds,
-        wrongSelections: state.wrongSelections,
-        masteredIds: state.masteredIds,
-        favoriteIds: state.favoriteIds
-      }));
-    } catch (e) {}
+    accountKit.save(payload);
   }
 
   // ==================== THEME ====================
@@ -6806,13 +6782,32 @@ state.tier='both';    state.scope = 'fav'; state.quizCat = 'all'; state.favAnswe
     }
   });
 
-lab();
+
+  let importKey=STORAGE_KEY;
+  try{if(!localStorage.getItem(STORAGE_KEY)&&localStorage.getItem(LEGACY_KEY))importKey=LEGACY_KEY}catch{}
+  const accountKit=window.ReviewAccountKit.init({
+    siteId:'industrial_engineering',siteName:'基础工业工程',legacyStorageKey:importKey,legacyCompat:false,
+    getStats(data){
+      const responses=Object.entries(data.answers||{}), answered=responses.length;
+      const wrong_ids=responses.filter(([_,a])=>!a.isCorrect).map(([k])=>k);
+      return {answered,correct:answered-wrong_ids.length,wrong:wrong_ids.length,wrong_ids,progress_pct:Math.min(100,Math.round(answered/QUESTIONS.length*1000)/10)};
+    }
+  });
   initTheme();
-  safeLoad();
-  rebuildOrder();
-  renderAll();
+  let didStart=false;
+  window.legacyExamInProgress=()=>!!activeExam&&!activeExam.submitted;
+  accountKit.start(data=>{
+    if(didStart){location.reload();return}
+    didStart=true;
+    safeLoad(data);
+    lab();
+    rebuildOrder();
+    renderAll();
+  });
+
 })();
 
   </script>
+<script src="./study/common.js?v=261227b"></script>
 </body>
 </html>
