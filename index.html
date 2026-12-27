@@ -1859,9 +1859,9 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
 #view-lab h2,#view-lab p{margin:0}
 @media(max-width:650px){.weights{gap:4px}.weights button{padding:9px 1px;text-align:center}.weights strong{font-size:16px}.weights span{font-size:11px}.plate,.plate .head,.plate small{font-size:11px}.plate .row>span:first-child{padding-left:3px}.plate button{height:32px;max-width:32px}#view-lab .card{padding:12px}}
 </style>
-<link rel="stylesheet" href="./auth-ui.css?v=261227b"><link rel="stylesheet" href="./study/common.css?v=261227b">
+<link rel="stylesheet" href="./auth-ui.css?v=261227c"><link rel="stylesheet" href="./study/common.css?v=261227c">
 </head>
-<body data-course="industrial_engineering" data-root="../"><script src="./account-sdk.js?v=261227b"></script>
+<body data-course="industrial_engineering" data-root="../"><script src="./account-sdk.js?v=261227c"></script>
   <div class="app-shell">
     <!-- ==================== DESKTOP SIDEBAR ==================== -->
     <aside class="sidebar" aria-label="主导航侧栏">
@@ -2084,10 +2084,10 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
 
               <div class="card card-pad stack-sm">
                 <div class="section-title-row">
-                  <h3 class="section-title">迁移与离线说明</h3>
+                  <h3 class="section-title">账号同步与存档</h3>
                 </div>
                 <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.6;">
-                  已兼容原刷题小程序存档：若本机浏览器曾保存过进度，会自动无缝导入。点击左下角（或下方）「存档导出 / 导入」可随时跨设备备份 JSON。
+                  首次登录时，若云端还没有工业工程进度，系统会询问是否导入本机旧记录。请只导入自己的记录。也可以用下方按钮备份或恢复存档。
                 </p>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                   <button type="button" class="btn btn-sm btn-surface" id="btn-dash-backup">存档导出 / 导入</button>
@@ -2625,7 +2625,7 @@ body[data-theme="dark"] mark.hl { background: rgba(250, 204, 21, 0.28); }
   <div id="backup-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="存档导入与导出">
     <div class="modal-panel" style="max-width:480px;">
       <div class="modal-head">
-        <div><h3>复习进度备份 / 恢复</h3><p>换电脑或手机继续复习，零云端依赖</p></div>
+        <div><h3>复习进度备份 / 恢复</h3><p>本账号的工业工程进度会自动同步。导入存档会同步到其他设备。</p></div>
         <button type="button" id="btn-close-backup" class="icon-btn" aria-label="关闭">✕</button>
       </div>
       <div style="padding:16px;" class="stack-sm">
@@ -4972,7 +4972,7 @@ $('focusprogress').textContent='必修已答 '+QUESTIONS.filter(q=>required(q)&&
     $('hero-ring-quiz').setAttribute('stroke-dashoffset', String((257.6 * (1 - mcqPct)).toFixed(1)));
     $('hero-ring-sa').setAttribute('stroke-dashoffset', String((182.2 * (1 - saPct)).toFixed(1)));
     $('hero-mastery-pct').textContent = st.masteryPct + '%';
-    $('hero-ring-desc').innerHTML = `外环（蓝）选择进度：${st.totalAnswered} / ${QUESTIONS.length}<br>内环（青）简答熟记：${st.saMastered} / ${SHORT_ANSWERS.length}<br>进度已自动保存到本机`;
+    $('hero-ring-desc').innerHTML = `外环（蓝）选择进度：${st.totalAnswered} / ${QUESTIONS.length}<br>内环（青）简答熟记：${st.saMastered} / ${SHORT_ANSWERS.length}<br>学习进度按账号同步`;
 
     const accStr = st.totalAnswered ? Math.round((st.totalCorrect / st.totalAnswered) * 100) + '%' : '--';
     $('kpi-mcq-done').textContent = `${st.totalAnswered} / ${QUESTIONS.length}`;
@@ -6677,7 +6677,7 @@ state.tier='both';    state.scope = 'fav'; state.quizCat = 'all'; state.favAnswe
   $('backup-modal').addEventListener('click', (e) => { if (e.target.id === 'backup-modal') $('backup-modal').classList.add('hidden'); });
   $('btn-export-json').addEventListener('click', () => {
     const data = {
-      version: 2,
+      version: 2, course: 'industrial_engineering',
       exportedAt: new Date().toISOString(),
       answers: state.answers, wrongIds: state.wrongIds, wrongSelections: state.wrongSelections,
       masteredIds: state.masteredIds, favoriteIds: state.favoriteIds,
@@ -6693,7 +6693,9 @@ state.tier='both';    state.scope = 'fav'; state.quizCat = 'all'; state.favAnswe
     reader.onload = () => {
       try {
         const p = JSON.parse(String(reader.result));
-        if (!p || typeof p !== 'object') throw new Error('bad');
+        
+        if(!p||!p.answers||!Array.isArray(p.wrongIds)||(p.course&&p.course!=='industrial_engineering'))throw new Error('bad');
+        if(!confirm('确认导入「基础工业工程」存档？这会覆盖当前账号在这门课的进度，并同步到其他设备。'))return;
         if (p.answers) state.answers = p.answers;
         if (Array.isArray(p.wrongIds)) state.wrongIds = p.wrongIds.filter((id) => Q_MAP.has(id));
         if (p.wrongSelections) state.wrongSelections = p.wrongSelections;
@@ -6808,6 +6810,6 @@ state.tier='both';    state.scope = 'fav'; state.quizCat = 'all'; state.favAnswe
 })();
 
   </script>
-<script src="./study/common.js?v=261227b"></script>
+<script src="./study/common.js?v=261227c"></script>
 </body>
 </html>
